@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thank you | Vita Pure IV</title>
+  <!-- [REVAMP:ADDED] Mockup of the Treatment Finder's thank-you page (THANK_YOU_REDIRECT_URL in
+       js/treatment-finder.js). In WordPress this becomes a normal page; point the setting at its URL.
+       The confirmation email to the visitor and the notification to the team are sent by
+       GoHighLevel workflows, not by this page. -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .thanks { min-height: 100vh; display: grid; place-items: center; padding: 3rem var(--gutter); background: var(--mist); text-align: center; }
+    .thanks__card { max-width: 34rem; padding: clamp(2rem, 5vw, 3.5rem); background: var(--white); border: 1px solid var(--line); }
+    .thanks__logo { width: 180px; margin: 0 auto; }
+    .thanks__title { margin-top: 2rem; font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); color: var(--navy); line-height: 1.15; }
+    .thanks__text { margin-top: 1rem; color: var(--text-soft); }
+    .thanks__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+  </style>
+</head>
+<body>
+  <main class="thanks">
+    <div class="thanks__card">
+      <a href="index.html"><img class="thanks__logo" src="assets/img/logo.png" alt="Vita Pure IV home" /></a>
+      <h1 class="thanks__title">Thank you, your consultation is in</h1>
+      <p class="thanks__text">A member of our team will reach out shortly to talk through your personalized treatment recommendations. Keep an eye on your email for a copy of what you selected.</p>
+      <div class="thanks__actions">
+        <a class="btn btn--gold btn--lg" href="https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations">Book now</a>
+        <a class="btn btn--outline btn--lg" href="index.html">Back to home</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

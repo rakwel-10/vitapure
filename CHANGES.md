@@ -6,6 +6,8 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 - `index.html`: page markup.
 - `css/styles.css`: all styles.
 - `js/main.js`: vanilla JS, one function per behavior.
+- `js/treatment-finder.js` + `css/treatment-finder.css`: the Treatment Finder (index.html only).
+- `thank-you.html`: mockup of the page the Treatment Finder redirects to.
 - `assets/img/`: client photos copied from vitapureinfusions.com. Each `<img>` has a `source:` comment with its original upload URL.
 
 ## Page order (top to bottom)
@@ -16,7 +18,7 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 | 2 | Header | KEPT + CHANGED | Same utility links and Wellness / Face / Body menu. The **logo moves to the left** and the menu runs on one line (the live site splits it around a centered logo). **Book now** stays in the sticky header. The logo and Home link point at www.vitapureinfusions.com; the live site points them at the wpengine staging domain. Medical Weight Loss is added under Wellness. |
 | 3 | Hero | CHANGED | Replaces the 3-slide slider and the "Health, Wellness, and Performance Solutions" block. The power statement is **"Come as you are, leave as your best self."** The positioning line is **"Wellness and Med Spa Services"** (was "Med Spa and Wellness"). The hero has two buttons: Book now and Find your treatment. |
 | 4 | What you're looking to improve | ADDED | Placed directly under the hero. It has 6 concerns, each routed to Wellness, Face, or Body. The group buttons filter the list. Hovering a concern swaps the photo; clicking one scrolls to its tile and highlights it. |
-| 4b | Body map (index.html only) | CHANGED | In index.html, the photo, concern list, and group buttons are replaced by the client's photo (`assets/img/vitapurebody.jpg`) with 6 dots: Face, Arms, Wellness (upper chest), Stomach, Pelvic floor, and Thighs & legs. Each dot has a leader line that runs past the edge of the photo to a label outside it. Hovering, focusing, or tapping a dot shows that area's concerns and treatment links in the panel beside it. "See all … treatments" scrolls to and highlights the matching tile. Dots are placed with unitless `--x` / `--y` (percent of the photo); re-check them if the photo changes. On phones the panel stacks under the photo, all labels move to the right of the photo so it can stay wide (long ones wrap), and tapping a dot scrolls the panel into view. index2.html keeps the list version. |
+| 4b | Treatment Finder (index.html only) | CHANGED | In index.html the body map is replaced by a virtual consultation that runs entirely in place, with no page loads. See **Treatment Finder** below. index2.html keeps the list version. |
 | 5 | Wellness / Face / Body tiles | CHANGED | Replaces the 8 rounded navy cards and the "Med Spa and Wellness Services / View all services" block. The tiles touch edge to edge (`gap: 0`) and have square corners. Each tile reveals its treatment list on hover or focus in a **light panel** (white glass, navy text, gold top rule) instead of dark blue. On touch screens the list is always shown. |
 | 6 | Authority banner | ADDED | A linear banner: 4.9 rating (92 reviews), 18+ staff, 50+ combined years, 3,000+ clients. All figures come from the live site. |
 | 7 | Why choose Vita Pure | CHANGED | Merges the old 3-icon "Why Choose" row with the "Premier MedSpa" block, next to the team photo. |
@@ -24,6 +26,50 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 | 9 | Resources | KEPT + MOVED | The same 3 blog posts, moved to the bottom. |
 | 10 | Closing CTA | CHANGED | Replaces the second contact form. Headline "Your best self starts with one visit", three numbered first-visit steps (book, meet your provider, relax in your suite), Book your visit + call/text, and the two live offers: $20 off first IV and Cherry financing. Uses the live "Why Choose" IV photo. |
 | 11 | Footer | KEPT + CHANGED | "HIPPA" is fixed to "HIPAA". Service areas are now plain text; the live links were "#" placeholders, and the Midlothian link was broken. |
+
+## Treatment Finder (index.html, "What you're looking to improve")
+
+**Files:** `js/treatment-finder.js`, `css/treatment-finder.css`, the `#treatment-finder` mount in index.html, and `thank-you.html`. Port the mount into the section, enqueue the CSS and JS (the JS is `defer`), and make the thank-you mockup a normal WordPress page.
+
+**Flow.** Every step happens inside the section, so the page never reloads and its height doesn't jump.
+1. **Intro:** the figure is blurred behind "Click to get started!", and the panel shows a welcome with 3 steps.
+2. **Body explorer:**
+   - A + pin sits on each area.
+   - The head pin zooms into the face view; "View full body" returns.
+   - The ↺ ↻ buttons turn the figure between front and back.
+   - Below the figure are links for "How to use" and "Switch to Male/Female".
+3. **Concern picker:** opens when a pin is clicked. Concerns are ticked, then "Add to Treatment Plan (n)" saves them. Pins with selections fill in and show a count.
+4. **Your Selections:**
+   - Selections are grouped by area, each with a × tag.
+   - "Clear all" and "Finish consultation" are at the end.
+   - Switching male/female asks "Are you sure?" first, but only when something is selected.
+5. **Lead form:**
+   - Fields: first name, last name, email, and phone (auto-formats to (804) 555-1234).
+   - An unticked newsletter checkbox.
+   - A **separate, unticked SMS consent checkbox**.
+   - "Get My Results" shows a spinner, sends the webhook, then redirects to the thank-you page.
+
+**Settings** are at the top of `js/treatment-finder.js`, in `TF_CONFIG`. Colors and sizes are CSS variables at the top of `css/treatment-finder.css`, and they map to the site tokens.
+
+**GoHighLevel setup**
+- [ ] **Webhook URL:** create a workflow with an *Inbound Webhook* trigger and paste its URL into `GHL_WEBHOOK_URL`. Until then, submitting logs the payload to the browser console and still redirects.
+- [ ] **Thank-you page:** set `THANK_YOU_REDIRECT_URL` to the live thank-you page.
+- [ ] **Fields sent:**
+  - `first_name`, `last_name`, `email`, `phone`
+  - `newsletter_opt_in`, `sms_opt_in`
+  - `model_selected`, `total_concerns`
+  - `concerns_summary`, `selections_raw`
+  - `submitted_at`, `source`, `page_url`
+- [ ] **Map the fields:** in the workflow, map `concerns_summary` to one **Multi-line text** custom field. It is pre-formatted, grouped by area, for the team and for email merges.
+- [ ] **Test submission:** send one real test. The script tries JSON first and falls back to a form-encoded no-cors POST if the browser blocks it (CORS).
+- [ ] **Concern lists are a draft for client review.** They live in `CONSULTATION_DATA`:
+  - female: 15 areas
+  - male: 14 areas
+  - each concern is one line of text
+
+  Pins are placed as percentages per view (`VIEWS`).
+- [ ] **Spam protection:** the form has a hidden honeypot field and a 2.5-second minimum fill time. Add reCAPTCHA in GHL if spam appears.
+- [ ] **Unused photo:** `assets/img/vitapurebody.jpg` (the client photo used by the old body map) is no longer used by index.html.
 
 ## Removed from the homepage
 - Both **"Let's Discuss Your Treatment Plan!"** forms.

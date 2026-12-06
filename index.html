@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/treatment-finder.css" /> <!-- [REVAMP:ADDED] Treatment Finder -->
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -150,126 +151,19 @@
           <p class="improve__intro">We offer personalized wellness and aesthetic treatments in Richmond, VA, including IV therapy, Botox and dermal fillers, advanced skin treatments, body contouring, and medical weight loss, all designed to help you feel refreshed and confident in your skin.</p>
         </div>
 
-        <!-- [REVAMP:CHANGED] index.html: interactive body map (client request).
-             Replaces, in index.html only:
-               - [REVAMP:REMOVED] the All / Wellness / Face / Body filter buttons (the dots do this now)
-               - [REVAMP:REMOVED] the swapping photo and the list of six concerns
-             index2.html still has the photo + list version.
-             How it works: each .hotspot sits at --x / --y (percent of the photo). Hovering, focusing,
-             or tapping a dot shows its .bodymap__panel on the right (JS: initBodyMap).
-             The "See all" link scrolls to and highlights the matching Wellness / Face / Body tile.
-             To move a dot, change its --x / --y. To add an area, add a button + a panel with matching ids. -->
-        <div class="bodymap">
-          <figure class="bodymap__figure">
-            <!-- Client-supplied photo (assets/img/vitapurebody.jpg, 810 x 1440).
-                 Dot positions are percentages of this photo; re-check them if the photo changes. -->
-            <img class="bodymap__img" src="assets/img/vitapurebody.jpg" alt="A woman in a white sports top and shorts, marked with treatment areas" width="810" height="1440" />
-            <button type="button" class="hotspot" data-area="face" data-side="right" style="--x: 69; --y: 6.5;" aria-controls="area-face" aria-pressed="true">
-              <span class="hotspot__dot" aria-hidden="true"></span>
-              <span class="hotspot__label">Face</span>
-            </button>
-            <button type="button" class="hotspot" data-area="arms" data-side="left" style="--x: 22; --y: 21;" aria-controls="area-arms" aria-pressed="false">
-              <span class="hotspot__dot" aria-hidden="true"></span>
-              <span class="hotspot__label">Arms</span>
-            </button>
-            <button type="button" class="hotspot" data-area="wellness" data-side="right" style="--x: 74; --y: 29;" aria-controls="area-wellness" aria-pressed="false">
-              <span class="hotspot__dot" aria-hidden="true"></span>
-              <span class="hotspot__label">Wellness</span>
-            </button>
-            <button type="button" class="hotspot" data-area="stomach" data-side="right" style="--x: 59; --y: 50;" aria-controls="area-stomach" aria-pressed="false">
-              <span class="hotspot__dot" aria-hidden="true"></span>
-              <span class="hotspot__label">Stomach</span>
-            </button>
-            <button type="button" class="hotspot" data-area="pelvic" data-side="left" style="--x: 55.6; --y: 66.5;" aria-controls="area-pelvic" aria-pressed="false">
-              <span class="hotspot__dot" aria-hidden="true"></span>
-              <span class="hotspot__label">Pelvic floor</span>
-            </button>
-            <button type="button" class="hotspot" data-area="thighs" data-side="left" style="--x: 34.6; --y: 84;" aria-controls="area-thighs" aria-pressed="false">
-              <span class="hotspot__dot" aria-hidden="true"></span>
-              <span class="hotspot__label">Thighs &amp; legs</span>
-            </button>
-          </figure>
-
-          <div class="bodymap__side">
-            <p class="bodymap__hint">Hover over or tap a dot to see what we treat in that area.</p>
-            <div class="bodymap__panels" aria-live="polite">
-            <div class="bodymap__panel" id="area-face" data-group="face">
-              <span class="bodymap__group">Face</span>
-              <h3 class="bodymap__title">Face</h3>
-              <p class="bodymap__concerns">Fine lines and wrinkles, lost volume, pigmentation and dark spots, acne and scarring.</p>
-              <p class="bodymap__label">Treatments</p>
-              <ul class="bodymap__tx">
-                <li><a href="https://www.vitapureinfusions.com/medspa-services/injectables/">Botox &amp; Fillers</a></li>
-                <li><a href="https://www.vitapureinfusions.com/medspa-services/facial-services/">Facials</a></li>
-                <li><a href="https://www.vitapureinfusions.com/rf-microneedling-in-richmond-va/">RF Microneedling</a></li>
-                <li><a href="https://www.vitapureinfusions.com/morpheus8/">Morpheus8</a></li>
-                <li><a href="https://www.vitapureinfusions.com/emface-in-richmond-virginia/">EmFace</a></li>
-                <li><a href="https://www.vitapureinfusions.com/exion-face-in-richmond-virginia/">Exion Face</a></li>
-                <li><a href="https://www.vitapureinfusions.com/medspa-services/lashes-brows/">Lashes &amp; Brows</a></li>
-              </ul>
-              <a class="bodymap__more" href="#cat-face">See all Face treatments</a>
-            </div>
-            <div class="bodymap__panel" id="area-arms" data-group="body" hidden>
-              <span class="bodymap__group">Body</span>
-              <h3 class="bodymap__title">Arms &amp; underarms</h3>
-              <p class="bodymap__concerns">Unwanted hair and loose, crepey skin.</p>
-              <p class="bodymap__label">Treatments</p>
-              <ul class="bodymap__tx">
-                <li><a href="https://www.vitapureinfusions.com/medspa-services/laser-hair-removal-waxing/">Laser Hair Removal &amp; Waxing</a></li>
-                <li><a href="https://www.vitapureinfusions.com/exion-body-in-richmond-virginia/">Exion Body</a></li>
-              </ul>
-              <a class="bodymap__more" href="#cat-body">See all Body treatments</a>
-            </div>
-            <div class="bodymap__panel" id="area-wellness" data-group="wellness" hidden>
-              <span class="bodymap__group">Wellness</span>
-              <h3 class="bodymap__title">Whole-body wellness</h3>
-              <p class="bodymap__concerns">Low energy, dehydration, hormone imbalance, and weight that won’t shift on its own.</p>
-              <p class="bodymap__label">Treatments</p>
-              <ul class="bodymap__tx">
-                <li><a href="https://www.vitapureinfusions.com/wellness-services/iv-therapy/">IV Therapy</a></li>
-                <li><a href="https://www.vitapureinfusions.com/wellness-services/vitamin-shots/">Vitamin Shots</a></li>
-                <li><a href="https://www.vitapureinfusions.com/bioidentical-hormone-replacement-therapy-in-richmond-va/">Hormone Replacement Therapy</a></li>
-                <li><a href="https://www.vitapureinfusions.com/wellness-services/weight-loss/">Medical Weight Loss</a></li>
-                <li><a href="https://www.vitapureinfusions.com/wellness-services/mobile-iv-therapy/">Mobile IV Events</a></li>
-              </ul>
-              <a class="bodymap__more" href="#cat-wellness">See all Wellness treatments</a>
-            </div>
-            <div class="bodymap__panel" id="area-stomach" data-group="body" hidden>
-              <span class="bodymap__group">Body</span>
-              <h3 class="bodymap__title">Stomach &amp; waist</h3>
-              <p class="bodymap__concerns">Stubborn fat, loose skin, and core muscle tone.</p>
-              <p class="bodymap__label">Treatments</p>
-              <ul class="bodymap__tx">
-                <li><a href="https://www.vitapureinfusions.com/exion-body-in-richmond-virginia/">Exion Body</a></li>
-                <li><a href="https://www.vitapureinfusions.com/cellulite-treatment-in-richmond-virginia/">Emtone</a></li>
-                <li><a href="https://www.vitapureinfusions.com/wellness-services/weight-loss/">Medical Weight Loss</a></li>
-              </ul>
-              <a class="bodymap__more" href="#cat-body">See all Body treatments</a>
-            </div>
-            <div class="bodymap__panel" id="area-pelvic" data-group="body" hidden>
-              <span class="bodymap__group">Body</span>
-              <h3 class="bodymap__title">Pelvic floor</h3>
-              <p class="bodymap__concerns">Bladder leaks and weak pelvic floor muscles, often after childbirth or with age.</p>
-              <p class="bodymap__label">Treatments</p>
-              <ul class="bodymap__tx">
-                <li><a href="https://emsellarva.com/">Emsella</a></li>
-              </ul>
-              <a class="bodymap__more" href="#cat-body">See all Body treatments</a>
-            </div>
-            <div class="bodymap__panel" id="area-thighs" data-group="body" hidden>
-              <span class="bodymap__group">Body</span>
-              <h3 class="bodymap__title">Thighs, buttocks &amp; legs</h3>
-              <p class="bodymap__concerns">Cellulite, toning, and unwanted hair.</p>
-              <p class="bodymap__label">Treatments</p>
-              <ul class="bodymap__tx">
-                <li><a href="https://www.vitapureinfusions.com/cellulite-treatment-in-richmond-virginia/">Emtone</a></li>
-                <li><a href="https://www.vitapureinfusions.com/exion-body-in-richmond-virginia/">Exion Body</a></li>
-                <li><a href="https://www.vitapureinfusions.com/medspa-services/laser-hair-removal-waxing/">Laser Hair Removal &amp; Waxing</a></li>
-              </ul>
-              <a class="bodymap__more" href="#cat-body">See all Body treatments</a>
-            </div>
-            </div>
-          </div>
+        <!-- [REVAMP:CHANGED] TREATMENT FINDER (virtual consultation), index.html only.
+             Replaces the body map, which replaced the photo + concern list (index2.html keeps that list).
+             Everything is rendered by js/treatment-finder.js into the div below; styles are in
+             css/treatment-finder.css. Settings (brand name, GoHighLevel webhook, thank-you URL),
+             body regions, concern lists and pin positions are all at the top of the script.
+             Steps: intro > body explorer (front / back / face) > concern picker > your selections
+             > contact form > POST to GoHighLevel > redirect to the thank-you page. -->
+        <div id="treatment-finder" class="tf">
+          <noscript>
+            <p class="tf-noscript">The virtual consultation needs JavaScript. You can still
+              <a href="https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations">book a consultation online</a>
+              or call 804-410-1413.</p>
+          </noscript>
         </div>
       </div>
     </section>
@@ -656,6 +550,7 @@
     </div>
   </footer>
 
+  <script src="js/treatment-finder.js" defer></script> <!-- [REVAMP:ADDED] Treatment Finder -->
   <script src="js/main.js" defer></script>
 </body>
 </html>
