@@ -23,6 +23,8 @@
   --tf-radius: 0; /* square corners, per the client. Round things (pins, ticks, avatar) stay round. */
   --tf-height: clamp(600px, 80vh, 700px); /* fixed, so the page never jumps between steps */
   --tf-pin: 34px;
+  --tf-skin: #f6d3b9;       /* body silhouettes */
+  --tf-skin-shade: #ecbf9f; /* hair in the face close-up */
 
   position: relative;
   margin-top: clamp(2rem, 4vw, 3rem);
@@ -71,7 +73,7 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  color: var(--tf-primary);
+  color: var(--tf-skin);
   transition: transform 0.22s ease, opacity 0.22s ease, filter 0.3s ease;
 }
 .tf__figure--body { height: 86%; aspect-ratio: 200 / 490; }
@@ -149,7 +151,7 @@
 
 /* Picker: dim the drawing and the other pins; the open pin stays bright with its label */
 .tf__art, .tf-hotspot, .tf__rotate, .tf__stage-links, .tf__fullbody { transition: opacity 0.2s ease; }
-.tf[data-screen="picker"] .tf__art { opacity: 0.3; }
+.tf[data-screen="picker"] .tf__art { opacity: 0.55; }
 .tf[data-screen="picker"] .tf-hotspot:not(.is-active),
 .tf[data-screen="picker"] .tf__rotate,
 .tf[data-screen="picker"] .tf__stage-links,
