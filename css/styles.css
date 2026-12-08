@@ -22,7 +22,7 @@
   --text-soft: #4a5a70;   /* 7.0:1 on white */
   --on-navy-soft: #c5cfdc;
 
-  --font-display: "Marcellus", "Times New Roman", serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* [REVAMP:CHANGED] Larger type scale: the client found small text hard to read.
@@ -388,7 +388,7 @@ strong { font-weight: 500; }
 
 /* Large screens: bigger headline on four lines, so the copy fills the height beside the photo */
 @media (min-width: 1400px) {
-  .hero__title { max-width: 9.6em; font-size: min(3.65vw, 5rem); line-height: 1.08; }
+  .hero__title { max-width: 10.4em; font-size: min(3.42vw, 4.65rem); line-height: 1.1; }
   .hero__line + .hero__line { margin-top: 0.1em; }
 }
 
@@ -536,9 +536,6 @@ strong { font-weight: 500; }
   gap: 0;
   /* Edge to edge, per the client's full-width request: no side margins. */
 }
-/* Space below the tiles so they don't run into the navy authority banner.
-   Matches the space above them (the improve section's bottom padding). */
-.categories { margin-bottom: var(--section-y); }
 .tile {
   position: relative;
   height: clamp(500px, 44vw, 880px); /* set by height, not aspect-ratio, so wide screens don't get giant tiles */
