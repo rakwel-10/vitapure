@@ -22,7 +22,8 @@
   --text-soft: #4a5a70;   /* 7.0:1 on white */
   --on-navy-soft: #c5cfdc;
 
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display: "Rufina", Georgia, "Times New Roman", serif;
+  --font-display-weight: 700; /* headings use Rufina Bold */
   --font-body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* [REVAMP:CHANGED] Larger type scale: the client found small text hard to read.
@@ -86,7 +87,7 @@ strong { font-weight: 500; }
 
 .section-title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight);
   font-size: var(--step-3);
   line-height: 1.15;
   letter-spacing: 0.005em;
@@ -370,7 +371,7 @@ strong { font-weight: 500; }
 .hero__title {
   margin-top: 1.1rem;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight);
   font-size: clamp(2.125rem, 0.1rem + 3.05vw, 4.25rem); /* follows the copy column's width; capped so it clears the photo on wide screens */
   line-height: 1.1;
   letter-spacing: -0.005em;
@@ -494,6 +495,7 @@ strong { font-weight: 500; }
 }
 .concern__title {
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
   font-size: var(--step-2);
   line-height: 1.2;
   text-decoration: underline;
@@ -569,7 +571,7 @@ strong { font-weight: 500; }
 }
 .tile__title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight);
   font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem);
   line-height: 1;
 }
@@ -638,6 +640,7 @@ strong { font-weight: 500; }
     bottom: 1.75rem;
     z-index: 1;
     font-family: var(--font-display);
+    font-weight: var(--font-display-weight);
     font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem);
     line-height: 1;
     color: var(--white);
@@ -704,7 +707,7 @@ strong { font-weight: 500; }
 .authority__head { max-width: 66rem; margin-inline: auto; text-align: center; }
 .authority__title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight);
   font-size: var(--step-3);
   line-height: 1.15;
 }
@@ -730,7 +733,8 @@ strong { font-weight: 500; }
 .stat__value {
   order: 1;
   margin-top: 0.4rem;
-  font-family: var(--font-display);
+  font-family: var(--font-body); /* Rufina's numerals are uneven: 18 reads like I8 */
+  font-weight: 500;
   font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
   line-height: 1.05;
 }
@@ -757,7 +761,7 @@ strong { font-weight: 500; }
 .why__intro { margin-top: 1rem; color: var(--text-soft); max-width: 34rem; }
 .pillars { margin: 2rem 0 2.25rem; border-top: 1px solid var(--line); }
 .pillar { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
-.pillar dt { font-family: var(--font-display); font-size: var(--step-1); }
+.pillar dt { font-family: var(--font-display); font-weight: var(--font-display-weight); font-size: var(--step-1); }
 .pillar dd { margin-top: 0.25rem; color: var(--text-soft); }
 
 @media (max-width: 860px) {
@@ -837,6 +841,7 @@ strong { font-weight: 500; }
   display: block;
   margin-top: 0.35rem;
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
   font-size: var(--step-1);
   line-height: 1.3;
 }
@@ -872,7 +877,7 @@ strong { font-weight: 500; }
 }
 .closing__title {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--font-display-weight);
   font-size: var(--step-3);
   line-height: 1.12;
 }
@@ -894,10 +899,11 @@ strong { font-weight: 500; }
   height: 2.75rem;
   border: 1px solid var(--gold);
   color: var(--gold-ink);
-  font-family: var(--font-display);
+  font-family: var(--font-body); /* Rufina's numerals are uneven: 18 reads like I8 */
+  font-weight: 500;
   font-size: 1.5rem;
 }
-.step__title { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.3; }
+.step__title { font-family: var(--font-display); font-weight: var(--font-display-weight); font-size: var(--step-1); line-height: 1.3; }
 .step__text { margin-top: 0.2rem; color: var(--text-soft); font-size: var(--step-ui); }
 
 .closing__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }

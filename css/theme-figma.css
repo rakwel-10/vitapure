@@ -28,7 +28,7 @@
   --text-soft: #5c6675;
   --on-navy-soft: #b9c3d3;
 
-  --font-display: "DM Sans", system-ui, sans-serif;
+  --font-display: "DM Sans", system-ui, sans-serif; --font-display-weight: 400;
   --font-body: "DM Sans", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
 

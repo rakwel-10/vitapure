@@ -8,10 +8,10 @@
   <title>Vita Pure IV | Wellness and Med Spa Services in Richmond, VA</title>
   <meta name="description" content="Vita Pure IV offers medically supervised wellness and med spa services in Richmond, VA: IV therapy, medical weight loss, injectables, facials, and body contouring." />
 
-  <!-- Fonts: Outfit is the live site's body font (kept). Source Serif 4 is new, used for display headings only. -->
+  <!-- Fonts: Outfit is the live site's body font (kept). Rufina Bold is new, used for display headings only. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Rufina:wght@700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/treatment-finder.css" /> <!-- [REVAMP:ADDED] Treatment Finder -->
 </head>
@@ -295,8 +295,12 @@
     <section class="section why" aria-labelledby="why-title">
       <div class="container why__grid">
         <figure class="why__media">
-          <!-- source: https://vitapure.wpengine.com/wp-content/uploads/2024/04/about_img.jpg (About Us page) -->
-          <img src="assets/img/team.jpg" alt="The Vita Pure IV team" loading="lazy" width="928" height="656" />
+          <!-- [REVAMP:CHANGED] a Vita Pure IV therapy visit. was: team photo (team.jpg)
+               source: https://www.vitapureinfusions.com/wp-content/uploads/2025/06/iv-therapy-1.png, converted for web -->
+          <picture>
+            <source type="image/webp" srcset="assets/img/why-iv-therapy.webp" />
+            <img src="assets/img/why-iv-therapy.jpg" alt="A Vita Pure provider starting IV therapy for a smiling guest in a white recliner" loading="lazy" width="1200" height="700" style="object-position: 30% 50%;" />
+          </picture>
         </figure>
         <div class="why__copy">
           <h2 class="section-title" id="why-title">Why choose Vita Pure</h2>
