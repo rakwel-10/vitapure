@@ -117,17 +117,22 @@
          a separate domain). Book now is the single primary action.
          ===================================================================== -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- source: https://www.vitapureinfusions.com/wp-content/uploads/2024/10/vita-new-banner3-2.jpg (the live hero banner) -->
-      <img class="hero__img" src="assets/img/hero-consult.jpg" alt="A Vita Pure provider reviewing a treatment plan with a patient in a private suite" width="1632" height="665" />
+      <!-- [REVAMP:CHANGED] hero photo supplied by the client ("vitapure-treatment finder.jpg", 3 MB),
+           resized and converted for web. Browsers pick the smallest size that fits. was: hero-consult.jpg -->
+      <picture>
+        <source type="image/webp" srcset="assets/img/hero-women-900.webp 900w, assets/img/hero-women-1600.webp 1600w, assets/img/hero-women-2400.webp 2400w" sizes="(max-width: 1100px) 100vw, 62vw" />
+        <img class="hero__img" src="assets/img/hero-women-1600.jpg" alt="Four women of different ages and skin tones in white T-shirts, leaning together and smiling softly" width="1600" height="1068" fetchpriority="high" />
+      </picture>
       <div class="container hero__inner">
         <div class="hero__copy">
           <!-- [REVAMP:CHANGED] positioning line. was: "Med Spa and Wellness Services" -->
           <p class="hero__kicker">Wellness and Med Spa Services in Richmond, Virginia</p>
-          <h1 class="hero__title" id="hero-title"><span class="hero__first">Come as you are,</span> <span class="hero__line">leave as your <span class="nowrap">best self.</span></span></h1>
+          <!-- [REVAMP:CHANGED] headline from the client. was: "Come as you are, leave as your best self." -->
+          <h1 class="hero__title" id="hero-title"><span class="hero__line">Explore Your Concerns.</span> <span class="hero__line">Discover Advanced Treatment Solutions.</span></h1>
           <p class="hero__lede">IV therapy, medical weight loss, injectables, facials, and body treatments, each planned with a medical provider in a private suite.</p>
           <div class="hero__actions">
-            <a class="btn btn--gold btn--lg" href="https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations">Book now</a>
-            <a class="btn btn--ghost btn--lg" href="#improve">Find your treatment</a>
+            <a class="btn btn--gold btn--lg" href="#improve">Find your treatment</a>
+            <a class="btn btn--ghost btn--lg" href="https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations">Book now</a>
           </div>
         </div>
       </div>

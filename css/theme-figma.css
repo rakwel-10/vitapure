@@ -171,15 +171,13 @@ body { font-weight: 400; letter-spacing: -0.005em; }
 }
 
 /* ==========================================================================
-   HERO: sand wash instead of white
+   HERO: the white photo background is multiplied into the cream page
    ========================================================================== */
-.hero { background: var(--mist); }
-.hero::before {
-  background: linear-gradient(90deg, rgba(239,233,225,0.92) 0%, rgba(239,233,225,0.7) 34%, rgba(239,233,225,0) 54%);
-}
+.hero { background: var(--white); }
+.hero__img { mix-blend-mode: multiply; }
 .hero__kicker { color: var(--text-soft); }
 .hero__kicker span { opacity: 0.6; }
-.hero__title { font-size: clamp(2.6rem, 1.5rem + 3.4vw, 6rem); letter-spacing: -0.045em; }
+.hero__title { letter-spacing: -0.04em; }
 .hero__title .accent { letter-spacing: -0.01em; }
 .hero__lede { font-weight: 400; color: var(--text-soft); }
 .hero__rating {
@@ -192,9 +190,6 @@ body { font-weight: 400; letter-spacing: -0.005em; }
 }
 .hero__rating strong { color: var(--navy); font-weight: 500; }
 .hero__rating .g-mark { width: 18px; height: 18px; }
-@media (max-width: 960px) {
-  .hero { background: var(--white); }
-}
 
 /* ==========================================================================
    WHAT YOU'RE LOOKING TO IMPROVE
