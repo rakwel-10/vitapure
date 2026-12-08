@@ -36,7 +36,7 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 2. **Body explorer:**
    - A + pin sits on each area.
    - The head pin zooms into the face view; "View full body" returns.
-   - The ↺ ↻ buttons turn the figure between front and back.
+   - The ↺ ↻ buttons turn the figure between front and back. Each side is its own drawing: dark blue outlines redrawn from the models the client picked. The artwork is inline SVG (`TF_ART` in `js/treatment-finder.js`); its colors are `--tf-figure-line` and `--tf-figure-fill` in `css/treatment-finder.css`.
    - Below the figure are links for "How to use" and "Switch to Male/Female".
 3. **Concern picker:** opens when a pin is clicked. Concerns are ticked, then "Add to Treatment Plan (n)" saves them. Pins with selections fill in and show a count.
 4. **Your Selections:**
