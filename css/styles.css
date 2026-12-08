@@ -22,8 +22,10 @@
   --text-soft: #4a5a70;   /* 7.0:1 on white */
   --on-navy-soft: #c5cfdc;
 
-  --font-display: "Work Sans", system-ui, sans-serif;
-  --font-display-weight: 600; /* headings use Work Sans SemiBold */
+  /* Headings, same pairing as index2.html: light DM Sans with an italic Instrument Serif accent */
+  --font-display: "DM Sans", system-ui, sans-serif;
+  --font-display-weight: 400; /* small headings; large titles use 300 */
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* [REVAMP:CHANGED] Larger type scale: the client found small text hard to read.
@@ -87,10 +89,17 @@ strong { font-weight: 500; }
 
 .section-title {
   font-family: var(--font-display);
-  font-weight: var(--font-display-weight);
+  font-weight: 300;
   font-size: var(--step-3);
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
+}
+/* The serif half of a title: <em class="accent"> */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.005em;
 }
 
 .visually-hidden {
@@ -371,10 +380,10 @@ strong { font-weight: 500; }
 .hero__title {
   margin-top: 1.1rem;
   font-family: var(--font-display);
-  font-weight: var(--font-display-weight);
+  font-weight: 300;
   font-size: clamp(2.125rem, 0.1rem + 3.05vw, 4.25rem); /* follows the copy column's width; capped so it clears the photo on wide screens */
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 .hero__line { display: block; }
 .hero__line + .hero__line { margin-top: 0.18em; }
@@ -389,7 +398,7 @@ strong { font-weight: 500; }
 
 /* Large screens: bigger headline on four lines, so the copy fills the height beside the photo */
 @media (min-width: 1400px) {
-  .hero__title { max-width: 10.4em; font-size: min(3.36vw, 4.55rem); line-height: 1.1; }
+  .hero__title { max-width: 9.6em; font-size: min(3.65vw, 5rem); line-height: 1.08; }
   .hero__line + .hero__line { margin-top: 0.1em; }
 }
 
@@ -570,9 +579,10 @@ strong { font-weight: 500; }
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 .tile__title {
-  font-family: var(--font-display);
-  font-weight: var(--font-display-weight);
-  font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 1.6rem + 2.2vw, 3.6rem);
+  letter-spacing: -0.01em;
   line-height: 1;
 }
 .tile__title a { text-decoration: none; }
@@ -639,9 +649,10 @@ strong { font-weight: 500; }
     left: clamp(1.25rem, 2.5vw, 2.25rem);
     bottom: 1.75rem;
     z-index: 1;
-    font-family: var(--font-display);
-    font-weight: var(--font-display-weight);
-    font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem);
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 1.6rem + 2.2vw, 3.6rem);
+    letter-spacing: -0.01em;
     line-height: 1;
     color: var(--white);
     pointer-events: none;
@@ -707,10 +718,10 @@ strong { font-weight: 500; }
 .authority__head { max-width: 66rem; margin-inline: auto; text-align: center; }
 .authority__title {
   font-family: var(--font-display);
-  font-weight: var(--font-display-weight);
+  font-weight: 300;
   font-size: var(--step-3);
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
 }
 .authority__sub { margin-top: 0.85rem; color: var(--on-navy-soft); }
 
@@ -735,7 +746,8 @@ strong { font-weight: 500; }
   order: 1;
   margin-top: 0.4rem;
   font-family: var(--font-display);
-  font-weight: var(--font-display-weight);
+  font-weight: 300;
+  letter-spacing: -0.015em;
   font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
   line-height: 1.05;
 }
@@ -878,10 +890,10 @@ strong { font-weight: 500; }
 }
 .closing__title {
   font-family: var(--font-display);
-  font-weight: var(--font-display-weight);
+  font-weight: 300;
   font-size: var(--step-3);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
 }
 .closing__lede { margin-top: 1rem; color: var(--text-soft); max-width: 32rem; }
 

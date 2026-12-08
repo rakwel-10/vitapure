@@ -178,7 +178,6 @@ body { font-weight: 400; letter-spacing: -0.005em; }
 .hero__kicker { color: var(--text-soft); }
 .hero__kicker span { opacity: 0.6; }
 .hero__title { letter-spacing: -0.04em; }
-@media (min-width: 1400px) { .hero__title { max-width: 9.6em; font-size: min(3.65vw, 5rem); line-height: 1.08; } }
 .hero__title .accent { letter-spacing: -0.01em; }
 .hero__lede { font-weight: 400; color: var(--text-soft); }
 .hero__rating {
