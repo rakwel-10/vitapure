@@ -340,7 +340,7 @@ strong { font-weight: 500; }
 .hero {
   position: relative;
   display: grid;
-  align-items: center;
+  align-content: center; /* not align-items: the photo's empty row would push the copy down */
   min-height: min(41.3vw, 1000px); /* = photo width (62vw) at its own 3:2 shape */
   overflow: hidden;
   background: var(--white);
@@ -385,6 +385,12 @@ strong { font-weight: 500; }
   line-height: 1.5;
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* Large screens: bigger headline on four lines, so the copy fills the height beside the photo */
+@media (min-width: 1400px) {
+  .hero__title { max-width: 9.6em; font-size: min(3.65vw, 5rem); line-height: 1.08; }
+  .hero__line + .hero__line { margin-top: 0.1em; }
+}
 
 /* The page's single orchestrated moment: the hero copy settles in on load */
 @media (prefers-reduced-motion: no-preference) {
