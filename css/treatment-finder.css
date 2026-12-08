@@ -28,7 +28,8 @@
 
   position: relative;
   margin-top: clamp(2rem, 4vw, 3rem);
-  border: 1px solid var(--tf-line);
+  margin-inline: calc(var(--gutter, 1.25rem) * -1); /* full width: cancels the container's side margin */
+  border-block: 1px solid var(--tf-line);
   background: var(--tf-surface);
   color: var(--tf-text);
   font-family: var(--tf-font-body);
@@ -176,8 +177,8 @@
   transition: border-color 0.2s, color 0.2s;
 }
 .tf__rotate:hover { border-color: var(--tf-primary); color: var(--tf-accent-ink); }
-.tf__rotate--left { left: clamp(0.75rem, 6%, 3rem); }
-.tf__rotate--right { right: clamp(0.75rem, 6%, 3rem); }
+.tf__rotate--left { left: max(0.75rem, calc(50% - 280px)); } /* stays near the figure on wide screens */
+.tf__rotate--right { right: max(0.75rem, calc(50% - 280px)); }
 .tf[data-view="head"] .tf__rotate { display: none; }
 
 .tf__fullbody { position: absolute; top: 1rem; right: 1.25rem; z-index: 2; display: none; }
@@ -185,7 +186,7 @@
 
 .tf__stage-links {
   position: absolute;
-  left: 1.25rem;
+  left: var(--gutter, 1.25rem);
   bottom: 1rem;
   z-index: 2;
   display: flex;
@@ -226,7 +227,7 @@
 .tf__panel { position: relative; min-height: 0; overflow: hidden; }
 .tf__panel.is-in > * { animation: tf-fade 0.25s ease; }
 
-.tf-pane { display: flex; flex-direction: column; height: 100%; padding: clamp(1.5rem, 3vw, 2.25rem); }
+.tf-pane { display: flex; flex-direction: column; height: 100%; max-width: 60rem; padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1.25rem, 4vw, 5rem); }
 .tf-pane__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .tf-pane__title { font-family: var(--tf-font-body); font-size: 1.5rem; font-weight: 600; color: var(--tf-primary); }
 .tf-pane__title:focus { outline: none; }
@@ -244,7 +245,7 @@
 .tf-pane__body::-webkit-scrollbar-thumb { background: var(--tf-line); }
 
 /* Intro panel */
-.tf-intro { display: flex; flex-direction: column; justify-content: safe center; height: 100%; overflow-y: auto; padding: clamp(1.5rem, 3vw, 2.5rem); text-align: center; }
+.tf-intro { max-width: 44rem; margin-inline: auto; display: flex; flex-direction: column; justify-content: safe center; height: 100%; overflow-y: auto; padding: clamp(1.5rem, 3vw, 2.5rem); text-align: center; }
 .tf-intro__title { font-family: var(--tf-font-display); font-weight: 400; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.25rem); line-height: 1.2; color: var(--tf-primary); }
 .tf-intro__brand { margin-top: 1.5rem; }
 .tf-intro__avatar {
@@ -430,7 +431,6 @@
   .tf__figure--body { height: 84%; }
 }
 @media (max-width: 520px) {
-  .tf { margin-inline: calc(var(--gutter, 1.25rem) * -0.5); }
   .tf { --tf-pin: 28px; }
   .tf__stage { height: 600px; } /* tall enough that neighbouring pins don't share tap areas */
   .tf__figure--body { height: 81%; top: 46%; }

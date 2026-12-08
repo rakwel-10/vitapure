@@ -179,7 +179,7 @@ body { font-weight: 400; letter-spacing: -0.005em; }
 }
 .hero__kicker { color: var(--text-soft); }
 .hero__kicker span { opacity: 0.6; }
-.hero__title { font-size: clamp(2.6rem, 1.5rem + 3.4vw, 4.4rem); letter-spacing: -0.045em; }
+.hero__title { font-size: clamp(2.6rem, 1.5rem + 3.4vw, 6rem); letter-spacing: -0.045em; }
 .hero__title .accent { letter-spacing: -0.01em; }
 .hero__lede { font-weight: 400; color: var(--text-soft); }
 .hero__rating {
@@ -346,8 +346,6 @@ body { font-weight: 400; letter-spacing: -0.005em; }
    ========================================================================== */
 .closing { background: var(--white); padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); }
 .closing__grid {
-  max-width: calc(var(--container) - 2 * var(--gutter));
-  margin-inline: auto;
   background: var(--mist);
   border-radius: var(--r-lg);
   overflow: hidden;

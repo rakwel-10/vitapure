@@ -89,6 +89,7 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 ## Design notes
 - **Colors** come from the live theme: navy `#122947`, gold `#94731c`, and light gold `#c2a557`. White button text needs the darker gold `#8a6a14` to meet AA contrast; the brand gold reaches only 4.44:1.
 - **Larger text**, per the client, who found small text hard to read. Body text is 19-20px in regular weight (was 17px light); menus, buttons, and lists are 18px; nothing visible is below 16px. Sizes are set by the `--step-*` variables at the top of `css/styles.css`. Keep the 16px minimum when porting.
+- **Full-width layout**, per the client (was a centered 1240px column). The hero, Treatment Finder, Wellness / Face / Body tiles, banners, and closing photo run edge to edge. Other content fills the screen inside one side margin, `--gutter` in `css/styles.css`, and paragraphs keep a readable line length. In WordPress, the page template must be full width, with no theme container or sidebar around it.
 - **No rounded corners** anywhere, per the client.
 - **Hovers are light**, per the client: gold buttons hover to light gold `#c2a557` with navy text, and the tile panels hover to white.
 - **The concern list has no 01–06 numbers**, unlike the reference site. The concerns aren't a sequence; each row carries its Wellness/Face/Body tag instead.

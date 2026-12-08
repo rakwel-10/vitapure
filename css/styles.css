@@ -32,11 +32,14 @@
   --step-0: clamp(1.1875rem, 1.15rem + 0.15vw, 1.25rem); /* 19-20px: body */
   --step-1: clamp(1.375rem, 1.3rem + 0.3vw, 1.5rem);
   --step-2: clamp(1.625rem, 1.45rem + 0.7vw, 1.9375rem);
-  --step-3: clamp(2.125rem, 1.6rem + 1.8vw, 3rem);
-  --step-4: clamp(2.625rem, 1.6rem + 3.1vw, 4.375rem);
+  --step-3: clamp(2.125rem, 1.6rem + 1.6vw, 3.75rem);
+  --step-4: clamp(2.625rem, 1.6rem + 3.1vw, 5.75rem);
 
-  --container: 1240px;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
+  /* [REVAMP:CHANGED] Full-width layout, per the client (was a centered 1240px column).
+     Sections run edge to edge; --gutter is the only side margin. Past 2160px the gutter
+     grows instead, so content doesn't drift apart on ultrawide monitors. */
+  --container: 100%;
+  --gutter: max(clamp(1.25rem, 4vw, 5rem), calc((100vw - 2160px) / 2));
   --section-y: clamp(4rem, 8vw, 7rem);
   --header-h: 128px; /* updated by JS for scroll offsets */
 }
@@ -62,6 +65,7 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 ul { padding: 0; list-style: none; }
 strong { font-weight: 500; }
@@ -336,7 +340,7 @@ strong { font-weight: 500; }
   position: relative;
   display: grid;
   align-items: center;
-  min-height: clamp(560px, 46vw, 760px);
+  min-height: clamp(560px, 46vw, 900px);
   overflow: hidden;
   background: #eef0f1;
 }
@@ -357,7 +361,7 @@ strong { font-weight: 500; }
   background: linear-gradient(90deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.6) 34%, rgba(255,255,255,0) 52%);
 }
 .hero__inner { position: relative; z-index: 2; }
-.hero__copy { max-width: 36rem; padding-block: 4rem; }
+.hero__copy { max-width: min(46rem, 48vw); padding-block: 4rem; }
 .hero__kicker {
   color: var(--gold-ink);
   font-weight: 500;
@@ -417,7 +421,7 @@ strong { font-weight: 500; }
 .improve__intro { color: var(--text-soft); max-width: 38rem; }
 /* Centered, stacked variant: used by index.html only (index2 keeps two columns) */
 .improve__head--center { grid-template-columns: 1fr; gap: 1.25rem; justify-items: center; text-align: center; }
-.improve__head--center .improve__intro { margin-inline: auto; }
+.improve__head--center .improve__intro { margin-inline: auto; max-width: 48rem; }
 .filter--center { margin-inline: auto; }
 
 .filter { display: flex; flex-wrap: wrap; gap: 0; margin-top: 2.5rem; border: 1px solid var(--line); width: max-content; max-width: 100%; }
@@ -445,7 +449,9 @@ strong { font-weight: 500; }
 .improve__media {
   position: sticky;
   top: calc(var(--header-h) + 1.5rem);
+  width: 100%;
   aspect-ratio: 4 / 5;
+  max-height: calc(100vh - var(--header-h) - 3rem);
   overflow: hidden;
   background: var(--mist);
 }
@@ -504,7 +510,7 @@ strong { font-weight: 500; }
 @media (max-width: 860px) {
   .improve__head { grid-template-columns: 1fr; }
   .improve__grid { grid-template-columns: 1fr; }
-  .improve__media { position: relative; top: 0; aspect-ratio: 16 / 10; }
+  .improve__media { position: relative; top: 0; aspect-ratio: 16 / 10; max-height: none; }
 }
 
 /* ==========================================================================
@@ -515,18 +521,14 @@ strong { font-weight: 500; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  /* Side margins sit on the row, not between tiles. The width cap keeps the
-     3:4 tiles from getting too tall on wide screens. */
-  max-width: 1600px;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* Edge to edge, per the client's full-width request: no side margins. */
 }
 /* Space below the tiles so they don't run into the navy authority banner.
    Matches the space above them (the improve section's bottom padding). */
 .categories { margin-bottom: var(--section-y); }
 .tile {
   position: relative;
-  aspect-ratio: 3 / 4; /* no max-height: capping height shrank the width and opened gaps */
+  height: clamp(500px, 44vw, 880px); /* set by height, not aspect-ratio, so wide screens don't get giant tiles */
   overflow: hidden;
   border-radius: 0;
   background: var(--mist);
@@ -657,7 +659,7 @@ strong { font-weight: 500; }
 
 @media (max-width: 860px) {
   .tiles { grid-template-columns: 1fr; }
-  .tile { aspect-ratio: auto; max-height: none; display: grid; }
+  .tile { height: auto; display: grid; }
   .tile__img { position: relative; aspect-ratio: 16 / 10; height: auto; }
   .tile::after { display: none; }
   .tile__body { position: relative; background: var(--white); color: var(--navy); box-shadow: inset 0 3px 0 var(--gold); }
@@ -674,7 +676,7 @@ strong { font-weight: 500; }
   color: var(--white);
   padding-block: clamp(3.5rem, 6vw, 5rem);
 }
-.authority__head { max-width: 46rem; margin-inline: auto; text-align: center; }
+.authority__head { max-width: 66rem; margin-inline: auto; text-align: center; }
 .authority__title {
   font-family: var(--font-display);
   font-weight: 400;
@@ -722,11 +724,11 @@ strong { font-weight: 500; }
 .why { background: var(--mist); }
 .why__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 6rem);
   align-items: center;
 }
-.why__media img { width: 100%; aspect-ratio: 928 / 656; object-fit: cover; }
+.why__media img { width: 100%; height: auto; aspect-ratio: 928 / 656; object-fit: cover; }
 .why__intro { margin-top: 1rem; color: var(--text-soft); max-width: 34rem; }
 .pillars { margin: 2rem 0 2.25rem; border-top: 1px solid var(--line); }
 .pillar { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
@@ -827,7 +829,7 @@ strong { font-weight: 500; }
 .closing__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 620px;
+  min-height: clamp(620px, 42vw, 860px);
 }
 .closing__media { position: relative; overflow: hidden; }
 .closing__media img {
@@ -840,7 +842,7 @@ strong { font-weight: 500; }
 }
 .closing__content {
   align-self: center;
-  max-width: 40rem;
+  max-width: 52rem;
   padding: clamp(3rem, 6vw, 5.5rem) var(--gutter) clamp(3rem, 6vw, 5.5rem) clamp(2rem, 5vw, 5rem);
 }
 .closing__title {
