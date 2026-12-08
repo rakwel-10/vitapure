@@ -25,6 +25,7 @@
   --tf-pin: 34px;
   --tf-figure-line: var(--navy, #122947); /* dark blue outline of the body figures */
   --tf-figure-fill: #ffffff;               /* inside of the figures */
+  --tf-figure-hair: #d5deea;               /* hair in the face close-up */
 
   position: relative;
   margin-top: clamp(2rem, 4vw, 3rem);
@@ -81,8 +82,6 @@
 .tf__figure--body { height: 86%; aspect-ratio: 200 / 490; }
 .tf__figure--head { width: min(78%, 420px); aspect-ratio: 200 / 240; }
 .tf__art { position: absolute; inset: 0; }
-/* Face close-up: fade the shoulders out instead of cutting them off */
-.tf__figure--head .tf__art { -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
 .tf__figure.is-turning { transform: translate(-50%, -50%) scaleX(0.05); opacity: 0.3; }
 .tf__figure.is-zooming { transform: translate(-50%, -50%) scale(0.92); opacity: 0; }
 .tf__hotspots { position: absolute; inset: 0; z-index: 2; }
