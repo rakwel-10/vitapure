@@ -239,10 +239,9 @@
 .tf-empty { color: var(--tf-text); font-weight: 500; }
 .tf-empty--soft { margin-top: 0.5rem; color: var(--tf-text-soft); font-weight: 400; }
 
-/* Thin custom scrollbar */
-.tf-scroll, .tf-pane__body { scrollbar-width: thin; scrollbar-color: var(--tf-line) transparent; }
-.tf-pane__body::-webkit-scrollbar { width: 6px; }
-.tf-pane__body::-webkit-scrollbar-thumb { background: var(--tf-line); }
+/* Easy-to-see scrollbar: some concern lists are long */
+.tf-pane__body { scrollbar-width: auto; scrollbar-color: var(--tf-text-soft) var(--tf-surface-2); padding-right: 0.75rem; }
+.tf-scroll.has-more { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 56px), rgba(0, 0, 0, 0.15)); mask-image: linear-gradient(180deg, #000 calc(100% - 56px), rgba(0, 0, 0, 0.15)); }
 
 /* Intro panel */
 .tf-intro { max-width: 44rem; margin-inline: auto; display: flex; flex-direction: column; justify-content: safe center; height: 100%; overflow-y: auto; padding: clamp(1.5rem, 3vw, 2.5rem); text-align: center; }

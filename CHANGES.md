@@ -62,10 +62,11 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
   - `submitted_at`, `source`, `page_url`
 - [ ] **Map the fields:** in the workflow, map `concerns_summary` to one **Multi-line text** custom field. It is pre-formatted, grouped by area, for the team and for email merges.
 - [ ] **Test submission:** send one real test. The script tries JSON first and falls back to a form-encoded no-cors POST if the browser blocks it (CORS).
-- [ ] **Concern lists are a draft for client review.** They live in `CONSULTATION_DATA`:
-  - female: 15 areas
-  - male: 14 areas
-  - each concern is one line of text
+- [ ] **Concern lists need the client's final sign-off.** They live in `CONSULTATION_DATA` (female: 16 areas, male: 13), one line of text per concern. Each was checked against Vita Pure's live service pages and emsellarva.com on 2026-12-08, and only concerns those pages support for that body area are listed. Left out because the pages don't mention them:
+  - **Skin:** tattoo removal, cherry angiomas / red spots, spider veins, rosacea, freckles, dry, sensitive, rough, or crepey skin.
+  - **Face and neck:** drooping forehead, smile lines (nasolabial folds), neck bands, dry eyes, under-eye hollows.
+  - **Body:** pain management, saddlebags, flat or sagging buttocks, fat or muscle tone on the arms, anything on the chest.
+  - **Intimate:** vaginal rejuvenation, laxity, or dryness, painful intercourse, large labia. Pelvic floor is female only, because the pages don't mention treating men.
 
   Pins are placed as percentages per view (`views` in `CONSULTATION_DATA`). Keep them far enough apart on phones that their 44px tap areas don't overlap.
 - [ ] **Spam protection:** the form has a hidden honeypot field and a 2.5-second minimum fill time. Add reCAPTCHA in GHL if spam appears.

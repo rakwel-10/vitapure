@@ -34,7 +34,8 @@
 
   /* ------------------------------------------------------------------
      2. CONSULTATION DATA
-     regions:  id -> { label, concerns[] }. Concern wording is a draft for the client to approve.
+     regions:  id -> { label, concerns[] }. Only concerns that Vita Pure's own service
+               pages say they treat, for that body area (checked 2026-12-08). Don't add one the clinic can't treat.
      views:    front / back / head. Each hotspot: { region, x, y } with x / y as a percentage
                of the drawing (0-100). A hotspot with zoom: "head" opens the face close-up.
      ------------------------------------------------------------------ */
@@ -42,21 +43,22 @@
     female: {
       label: "Female",
       regions: {
-        face_upper: { label: "Upper Face", concerns: ["Forehead Lines", "Frown Lines Between the Brows", "Drooping Brows", "Uneven Skin Texture"] },
-        eyes: { label: "Eyes & Lashes", concerns: ["Crow's Feet", "Under-Eye Hollows", "Thin or Sparse Lashes", "Thin or Uneven Brows"] },
-        face_mid: { label: "Mid Face", concerns: ["Loss of Facial Volume", "Acne", "Acne Scarring", "Large Pores", "Pigmentation & Dark Spots", "Dull or Dehydrated Skin"] },
-        face_lower: { label: "Lower Face & Jawline", concerns: ["Jowls & Sagging Skin", "Smile Lines", "Loss of Jawline Definition", "Unwanted Facial Hair"] },
-        lips_chin: { label: "Lips & Chin", concerns: ["Thin Lips", "Lip Lines", "Undefined Chin", "Upper Lip or Chin Hair"] },
-        neck: { label: "Neck & Décolleté", concerns: ["Neck Lines", "Loose or Crepey Skin", "Sun Damage", "Double Chin"] },
-        wellness: { label: "Overall Wellness", concerns: ["Low Energy & Fatigue", "Dehydration", "Hormone Imbalance", "Weight Management", "Immune Support", "Recovery After Illness, Travel or Events"] },
-        arms: { label: "Arms", concerns: ["Loose or Crepey Skin", "Stubborn Fat", "Lack of Muscle Tone", "Unwanted Underarm Hair", "Unwanted Arm Hair"] },
-        abdomen: { label: "Abdomen", concerns: ["Stubborn Belly Fat", "Loose Skin", "Lack of Core Muscle Tone", "Stretch Marks", "Weight Loss"] },
-        flanks: { label: "Flanks", concerns: ["Love Handles / Muffin Top", "Stubborn Fat", "Loose Skin"] },
-        pelvic: { label: "Pelvic Floor & Bikini", concerns: ["Bladder Leaks", "Weak Pelvic Floor", "Unwanted Bikini Hair"] },
-        upper_back: { label: "Upper Back", concerns: ["Bra-Line Fat", "Back Acne", "Unwanted Back Hair"] },
-        buttocks: { label: "Buttocks", concerns: ["Cellulite", "Lack of Lift or Tone", "Stubborn Fat"] },
-        thighs: { label: "Thighs", concerns: ["Cellulite", "Stubborn Fat", "Loose Skin", "Lack of Muscle Tone", "Unwanted Hair"] },
-        legs: { label: "Lower Legs", concerns: ["Unwanted Leg Hair", "Lack of Muscle Tone"] }
+        face_upper: { label: "Upper Face", concerns: ["Fine Lines", "Wrinkles", "Forehead Lines", "Frown Lines (11's)", "Sagging Skin", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Hyperpigmentation", "Melasma", "Dark Spots", "Sun Damage"] },
+        eyes: { label: "Eyes, Lashes & Brows", concerns: ["Crow's Feet", "Short or Thin Lashes", "Thin or Undefined Brows", "Unwanted Brow Hair"] },
+        face_mid: { label: "Midface", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loss of Facial Volume", "Undefined Cheekbones", "Lack of Muscle Tone", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Melasma", "Dark Spots", "Sun Damage", "Unwanted Hair"] },
+        face_lower: { label: "Lower Face", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Undefined Jawline", "Excess Fat", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Melasma", "Dark Spots", "Sun Damage", "Unwanted Hair"] },
+        lips_chin: { label: "Lips & Chin", concerns: ["Lip Enhancement", "Thin Lips", "Dry Lips", "Unwanted Lip or Chin Hair"] },
+        neck: { label: "Neck", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loose Skin Under the Chin", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Sun Damage", "Unwanted Hair"] },
+        wellness: { label: "Overall Wellness", concerns: ["Fatigue or Low Energy", "Weight Loss", "Dehydration", "Hormone Imbalance", "Menopause Symptoms", "Low Libido", "Mood Swings", "Poor Sleep", "Brain Fog", "Immune Support", "Inflammation", "Athletic Recovery", "Hair, Skin & Nail Health"] },
+        arms: { label: "Arms", concerns: ["Sagging Skin", "Wrinkles", "Stretch Marks", "Cellulite", "Uneven Skin Tone", "Uneven Skin Texture", "Sun Damage", "Unwanted Arm Hair", "Unwanted Underarm Hair"] },
+        hands: { label: "Hands", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Uneven Skin Texture", "Sun Damage", "Unwanted Hair"] },
+        abdomen: { label: "Abdomen", concerns: ["Excess Fat", "Weight Loss", "Loose Skin", "Stretch Marks", "Cellulite", "Lack of Muscle Tone", "Wrinkles", "Unwanted Hair"] },
+        flanks: { label: "Flanks & Love Handles", concerns: ["Loose Skin", "Cellulite", "Uneven Skin Texture"] },
+        pelvic: { label: "Pelvic Floor & Bikini", concerns: ["Urinary Incontinence (Bladder Leaks)", "Frequent or Sudden Urge to Urinate", "Weak Pelvic Floor", "Unwanted Bikini Hair"] },
+        upper_back: { label: "Back", concerns: ["Excess Fat", "Sagging Skin", "Wrinkles", "Acne", "Acne Scarring", "Uneven Skin Tone", "Sun Damage", "Unwanted Hair"] },
+        buttocks: { label: "Buttocks", concerns: ["Excess Fat Under the Buttocks", "Cellulite", "Sagging Skin", "Stretch Marks", "Uneven Skin Texture", "Unwanted Hair"] },
+        thighs: { label: "Thighs", concerns: ["Excess Fat", "Cellulite", "Sagging Skin", "Stretch Marks", "Lack of Muscle Tone", "Uneven Skin Texture", "Sun Damage", "Unwanted Hair"] },
+        legs: { label: "Knees & Lower Legs", concerns: ["Excess Fat", "Sagging Skin", "Lack of Muscle Tone", "Unwanted Hair"] }
       },
       views: {
         front: {
@@ -65,6 +67,7 @@
             { region: "head", zoom: "head", x: 50, y: 7 },
             { region: "wellness", x: 50, y: 24 },
             { region: "arms", x: 71, y: 31.5 },
+            { region: "hands", x: 74, y: 52 },
             { region: "abdomen", x: 50, y: 35.5 },
             { region: "flanks", x: 35, y: 42.5 },
             { region: "pelvic", x: 50, y: 49.5 },
@@ -78,6 +81,7 @@
             { region: "head", zoom: "head", x: 50, y: 7 },
             { region: "upper_back", x: 50, y: 26 },
             { region: "arms", x: 29.5, y: 33 },
+            { region: "hands", x: 26, y: 52.5 },
             { region: "flanks", x: 38, y: 44 },
             { region: "buttocks", x: 59, y: 50 },
             { region: "thighs", x: 41, y: 60 },
@@ -101,20 +105,19 @@
     male: {
       label: "Male",
       regions: {
-        face_upper: { label: "Upper Face", concerns: ["Forehead Lines", "Frown Lines Between the Brows", "Crow's Feet", "Uneven Skin Texture"] },
-        face_mid: { label: "Mid Face", concerns: ["Acne", "Acne Scarring", "Large Pores", "Dark Spots & Sun Damage", "Loss of Facial Volume", "Dull or Tired Skin"] },
-        face_lower: { label: "Lower Face & Jawline", concerns: ["Loss of Jawline Definition", "Jowls & Sagging Skin", "Razor Bumps & Ingrown Hairs", "Unwanted Cheek Hair"] },
-        neck: { label: "Neck", concerns: ["Neck Lines", "Loose Skin", "Double Chin", "Unwanted Neck Hair"] },
-        wellness: { label: "Overall Wellness", concerns: ["Low Energy & Fatigue", "Low Testosterone / Hormone Imbalance", "Dehydration", "Weight Management", "Recovery & Performance", "Immune Support"] },
-        chest: { label: "Chest", concerns: ["Stubborn Chest Fat", "Lack of Muscle Tone", "Unwanted Chest Hair"] },
-        arms: { label: "Arms", concerns: ["Lack of Muscle Tone", "Stubborn Fat", "Unwanted Arm Hair"] },
-        abdomen: { label: "Abdomen", concerns: ["Stubborn Belly Fat", "Loose Skin", "Lack of Core Muscle Tone", "Weight Loss"] },
-        flanks: { label: "Flanks", concerns: ["Love Handles", "Stubborn Fat"] },
-        pelvic: { label: "Pelvic Floor", concerns: ["Bladder Leaks", "Weak Pelvic Floor"] },
-        upper_back: { label: "Upper Back", concerns: ["Unwanted Back Hair", "Back Acne", "Stubborn Fat"] },
-        buttocks: { label: "Buttocks", concerns: ["Lack of Tone", "Stubborn Fat"] },
-        thighs: { label: "Thighs", concerns: ["Stubborn Fat", "Lack of Muscle Tone", "Unwanted Hair"] },
-        legs: { label: "Lower Legs", concerns: ["Unwanted Leg Hair", "Lack of Muscle Tone"] }
+        face_upper: { label: "Upper Face", concerns: ["Fine Lines", "Wrinkles", "Forehead Lines", "Frown Lines (11's)", "Crow's Feet", "Sagging Skin", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Hyperpigmentation", "Dark Spots", "Sun Damage"] },
+        face_mid: { label: "Midface", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loss of Facial Volume", "Undefined Cheekbones", "Lack of Muscle Tone", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Dark Spots", "Sun Damage", "Unwanted Hair"] },
+        face_lower: { label: "Lower Face", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Undefined Jawline", "Excess Fat", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Dark Spots", "Sun Damage", "Unwanted Hair"] },
+        neck: { label: "Neck", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loose Skin Under the Chin", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Sun Damage", "Unwanted Hair"] },
+        wellness: { label: "Overall Wellness", concerns: ["Fatigue or Low Energy", "Weight Loss", "Dehydration", "Hormone Imbalance", "Low Libido", "Loss of Muscle Mass", "Low Mood", "Poor Sleep", "Brain Fog", "Immune Support", "Inflammation", "Athletic Recovery"] },
+        arms: { label: "Arms", concerns: ["Sagging Skin", "Wrinkles", "Stretch Marks", "Uneven Skin Tone", "Uneven Skin Texture", "Sun Damage", "Unwanted Arm Hair", "Unwanted Underarm Hair"] },
+        hands: { label: "Hands", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Uneven Skin Texture", "Sun Damage", "Unwanted Hair"] },
+        abdomen: { label: "Abdomen", concerns: ["Excess Fat", "Weight Loss", "Loose Skin", "Stretch Marks", "Lack of Muscle Tone", "Wrinkles", "Unwanted Hair"] },
+        flanks: { label: "Flanks & Love Handles", concerns: ["Loose Skin", "Cellulite", "Uneven Skin Texture"] },
+        upper_back: { label: "Back", concerns: ["Excess Fat", "Sagging Skin", "Wrinkles", "Acne", "Acne Scarring", "Uneven Skin Tone", "Sun Damage", "Unwanted Hair"] },
+        buttocks: { label: "Buttocks", concerns: ["Excess Fat Under the Buttocks", "Cellulite", "Sagging Skin", "Stretch Marks", "Uneven Skin Texture", "Unwanted Hair"] },
+        thighs: { label: "Thighs", concerns: ["Excess Fat", "Cellulite", "Sagging Skin", "Stretch Marks", "Lack of Muscle Tone", "Uneven Skin Texture", "Sun Damage", "Unwanted Hair"] },
+        legs: { label: "Knees & Lower Legs", concerns: ["Excess Fat", "Sagging Skin", "Lack of Muscle Tone", "Unwanted Hair"] }
       },
       views: {
         front: {
@@ -122,11 +125,10 @@
           hotspots: [
             { region: "head", zoom: "head", x: 50, y: 7 },
             { region: "wellness", x: 50, y: 20 },
-            { region: "chest", x: 63, y: 28 },
             { region: "arms", x: 75, y: 37.5 },
+            { region: "hands", x: 77, y: 51 },
             { region: "abdomen", x: 50, y: 37 },
             { region: "flanks", x: 35, y: 44.5 },
-            { region: "pelvic", x: 50, y: 52 },
             { region: "thighs", x: 59, y: 62 },
             { region: "legs", x: 60, y: 80 }
           ]
@@ -137,6 +139,7 @@
             { region: "head", zoom: "head", x: 50, y: 7 },
             { region: "upper_back", x: 50, y: 25 },
             { region: "arms", x: 25, y: 36 },
+            { region: "hands", x: 23, y: 52.5 },
             { region: "flanks", x: 36, y: 44 },
             { region: "buttocks", x: 59, y: 52 },
             { region: "thighs", x: 41, y: 61 },
@@ -436,16 +439,16 @@
   function renderIntro() {
     swapPanel(
       '<div class="tf-intro">' +
-      '<h3 class="tf-intro__title">Welcome to your virtual consultation! <span aria-hidden="true">👋</span></h3>' +
+      '<h3 class="tf-intro__title">Let’s find the right treatment for you <span aria-hidden="true">👋</span></h3>' +
       '<div class="tf-intro__brand">' +
       '<img class="tf-intro__avatar" src="' + esc(TF_CONFIG.PROVIDER_AVATAR_URL) + '" alt="" />' +
       '<p class="tf-intro__name">' + BRAND + "</p>" +
-      '<p class="tf-intro__privacy">All virtual submissions are confidential and will only be shared with your ' + BRAND + " Provider.</p>" +
+      '<p class="tf-intro__privacy">Your answers go privately to the ' + BRAND + " team.</p>" +
       "</div>" +
       '<ol class="tf-steps">' +
-      '<li class="tf-step"><span class="tf-step__n">01</span><span>Click on body parts to view concerns.</span></li>' +
-      '<li class="tf-step"><span class="tf-step__n">02</span><span>Select your concerns.</span></li>' +
-      '<li class="tf-step"><span class="tf-step__n">03</span><span>Submit &amp; receive your personalized treatment recommendations.</span></li>' +
+      '<li class="tf-step"><span class="tf-step__n">01</span><span>Choose an area of the body.</span></li>' +
+      '<li class="tf-step"><span class="tf-step__n">02</span><span>Tick the concerns you want to work on.</span></li>' +
+      '<li class="tf-step"><span class="tf-step__n">03</span><span>Send us your list, and we’ll suggest treatments that fit.</span></li>' +
       "</ol></div>"
     );
   }
@@ -466,8 +469,8 @@
       "</div>" +
       '<div class="tf-pane__body">';
     if (!n) {
-      html += '<p class="tf-empty">You haven\'t selected any concerns.</p>' +
-        '<p class="tf-empty tf-empty--soft">Start your virtual consultation by clicking on a body part on the model.</p>';
+      html += '<p class="tf-empty">Nothing selected yet.</p>' +
+        '<p class="tf-empty tf-empty--soft">Choose a + on the body to see what we can help with.</p>';
     } else {
       state.order.forEach(function (id) {
         var list = state.sel[id];
@@ -552,6 +555,14 @@
     swapPanel(html, ".tf-pane__title");
     updateAddLabel();
 
+    // Fade the bottom of a long list until it has been scrolled to the end
+    var scroller = panel.querySelector(".tf-scroll");
+    function markMore() {
+      scroller.classList.toggle("has-more", scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight > 8);
+    }
+    scroller.addEventListener("scroll", markMore, { passive: true });
+    markMore();
+
     panel.querySelector(".tf-back").addEventListener("click", function () { showSummary(true); });
     panel.querySelectorAll(".tf-option").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -614,8 +625,8 @@
       '<div class="tf-form-wrap">' +
       '<button type="button" class="tf-link tf-form__back">' + ICON.back + "<span>Back to your selections</span></button>" +
       '<h3 class="tf-form__title" tabindex="-1">Almost done! <span aria-hidden="true">🙌</span></h3>' +
-      '<p class="tf-form__sub">Enter your contact information to instantly receive your customized virtual consultation!</p>' +
-      '<p class="tf-form__privacy">All of your information will be kept private and only shared with your ' + BRAND + " provider.</p>" +
+      '<p class="tf-form__sub">Tell us how to reach you. Our team will follow up with treatment suggestions for the concerns you picked.</p>' +
+      '<p class="tf-form__privacy">Your details go privately to the ' + BRAND + " team.</p>" +
       '<form class="tf-form" novalidate>' +
       field("first_name", "First Name", "text", "First Name", "given-name") +
       field("last_name", "Last Name", "text", "Last Name", "family-name") +
