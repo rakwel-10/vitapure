@@ -84,7 +84,7 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 - [ ] **Wellness and Body tile photos are Unsplash stock placeholders** (free Unsplash License), chosen to show women: a guest in a robe in a spa suite (Wellness) and a provider treating a woman's abdomen (Body). Replace them with the client's own photos when available. The Body photo shows bare skin, so confirm it with the client first: their PDF flagged "too much skin" on the reference site.
 - [ ] **Category landing pages:** Wellness, Face, and Body are "#" in the live menu. The tile titles link to /services/ until real pages exist.
 - [ ] **Office hours:** not on the live site; add them to the footer if wanted.
-- [ ] **Fonts:** Outfit is the live body font and is kept. Rufina Bold (700) is new, for headings only (earlier drafts used Marcellus, then Source Serif 4). Enqueue it in WordPress. Stats and step numbers use Outfit, because Rufina has no full-height numerals.
+- [ ] **Fonts:** Outfit is the live body font and is kept. Work Sans SemiBold (600) is new, for headings and numbers (earlier drafts used Marcellus, Source Serif 4, then Rufina). Enqueue it in WordPress.
 - [ ] **Hopewell:** does not appear anywhere in this mockup. Also check the theme's footer and widget areas when porting.
 
 ## Design notes

@@ -271,7 +271,7 @@
   background: var(--tf-surface);
   font-size: var(--step-ui, 1.125rem);
 }
-.tf-step__n { flex: none; min-width: 1.6rem; font-weight: 500; color: var(--tf-accent-ink); }
+.tf-step__n { flex: none; min-width: 1.6rem; font-family: var(--tf-font-display); font-weight: var(--font-display-weight, 400); color: var(--tf-accent-ink); }
 
 /* Summary groups and tags */
 .tf-group + .tf-group { margin-top: 1.25rem; }

@@ -22,8 +22,8 @@
   --text-soft: #4a5a70;   /* 7.0:1 on white */
   --on-navy-soft: #c5cfdc;
 
-  --font-display: "Rufina", Georgia, "Times New Roman", serif;
-  --font-display-weight: 700; /* headings use Rufina Bold */
+  --font-display: "Work Sans", system-ui, sans-serif;
+  --font-display-weight: 600; /* headings use Work Sans SemiBold */
   --font-body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* [REVAMP:CHANGED] Larger type scale: the client found small text hard to read.
@@ -90,7 +90,7 @@ strong { font-weight: 500; }
   font-weight: var(--font-display-weight);
   font-size: var(--step-3);
   line-height: 1.15;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.02em;
 }
 
 .visually-hidden {
@@ -374,7 +374,7 @@ strong { font-weight: 500; }
   font-weight: var(--font-display-weight);
   font-size: clamp(2.125rem, 0.1rem + 3.05vw, 4.25rem); /* follows the copy column's width; capped so it clears the photo on wide screens */
   line-height: 1.1;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.02em;
 }
 .hero__line { display: block; }
 .hero__line + .hero__line { margin-top: 0.18em; }
@@ -389,7 +389,7 @@ strong { font-weight: 500; }
 
 /* Large screens: bigger headline on four lines, so the copy fills the height beside the photo */
 @media (min-width: 1400px) {
-  .hero__title { max-width: 10.4em; font-size: min(3.42vw, 4.65rem); line-height: 1.1; }
+  .hero__title { max-width: 10.4em; font-size: min(3.36vw, 4.55rem); line-height: 1.1; }
   .hero__line + .hero__line { margin-top: 0.1em; }
 }
 
@@ -710,6 +710,7 @@ strong { font-weight: 500; }
   font-weight: var(--font-display-weight);
   font-size: var(--step-3);
   line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 .authority__sub { margin-top: 0.85rem; color: var(--on-navy-soft); }
 
@@ -733,8 +734,8 @@ strong { font-weight: 500; }
 .stat__value {
   order: 1;
   margin-top: 0.4rem;
-  font-family: var(--font-body); /* Rufina's numerals are uneven: 18 reads like I8 */
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
   font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
   line-height: 1.05;
 }
@@ -880,6 +881,7 @@ strong { font-weight: 500; }
   font-weight: var(--font-display-weight);
   font-size: var(--step-3);
   line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 .closing__lede { margin-top: 1rem; color: var(--text-soft); max-width: 32rem; }
 
@@ -899,8 +901,8 @@ strong { font-weight: 500; }
   height: 2.75rem;
   border: 1px solid var(--gold);
   color: var(--gold-ink);
-  font-family: var(--font-body); /* Rufina's numerals are uneven: 18 reads like I8 */
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
   font-size: 1.5rem;
 }
 .step__title { font-family: var(--font-display); font-weight: var(--font-display-weight); font-size: var(--step-1); line-height: 1.3; }
