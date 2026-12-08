@@ -442,7 +442,6 @@
       '<h3 class="tf-intro__title">Let’s find the right treatment for you <span aria-hidden="true">👋</span></h3>' +
       '<div class="tf-intro__brand">' +
       '<img class="tf-intro__avatar" src="' + esc(TF_CONFIG.PROVIDER_AVATAR_URL) + '" alt="" />' +
-      '<p class="tf-intro__name">' + BRAND + "</p>" +
       '<p class="tf-intro__privacy">Your answers go privately to the ' + BRAND + " team.</p>" +
       "</div>" +
       '<ol class="tf-steps">' +

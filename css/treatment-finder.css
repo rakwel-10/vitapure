@@ -259,8 +259,7 @@
   object-fit: contain;
   padding: 10px;
 }
-.tf-intro__name { margin-top: 0.75rem; font-weight: 600; color: var(--tf-primary); }
-.tf-intro__privacy { margin: 0.4rem auto 0; max-width: 26rem; font-size: var(--step--1, 1.0625rem); color: var(--tf-text-soft); }
+.tf-intro__privacy { margin: 0.85rem auto 0; max-width: 26rem; font-size: var(--step--1, 1.0625rem); color: var(--tf-text-soft); }
 .tf-steps { margin-top: 1.5rem; display: grid; gap: 0.6rem; list-style: none; padding: 0; text-align: left; }
 .tf-step {
   display: flex;
