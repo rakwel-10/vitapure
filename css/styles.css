@@ -627,9 +627,9 @@ strong { font-weight: 500; }
 .tile__label { display: none; }
 @media (hover: hover) and (min-width: 861px) {
   /* See-through glass: the photo shows, softly blurred and dimmed so white text stays readable.
-     Lower the 0.5 for a clearer panel, raise it for a darker one. */
+     Lower the 0.65 for a clearer panel, raise it for a darker one. */
   .tiles--fade {
-    --tile-panel: rgba(0, 0, 0, 0.5);
+    --tile-panel: rgba(18, 41, 71, 0.65); /* brand navy */
     --tile-panel-filter: blur(5px) brightness(0.85);
     --tile-panel-text: var(--white);
     --tile-panel-edge: var(--gold-light);
