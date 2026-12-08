@@ -259,7 +259,7 @@ strong { font-weight: 500; }
 }
 .site-nav__sub a {
   display: block;
-  padding: 0.55rem 1.1rem;
+  padding: 0.42rem 1.1rem;
   font-size: var(--step-ui);
   text-decoration: none;
 }
@@ -549,7 +549,7 @@ strong { font-weight: 500; }
 }
 .tile {
   position: relative;
-  height: clamp(500px, 44vw, 880px); /* set by height, not aspect-ratio, so wide screens don't get giant tiles */
+  height: clamp(640px, 44vw, 880px); /* set by height, not aspect-ratio, so wide screens don't get giant tiles. 640px fits the 11 Face links. */
   overflow: hidden;
   border-radius: 0;
   background: var(--mist);
@@ -595,7 +595,7 @@ strong { font-weight: 500; }
 }
 .tile__list a {
   display: block;
-  padding: 0.4rem 0;
+  padding: 0.3rem 0;
   border-bottom: 1px solid var(--line);
   color: var(--navy);
   font-size: var(--step-ui);

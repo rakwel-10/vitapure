@@ -21,7 +21,7 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 | 4b | Treatment Finder (index.html only) | CHANGED | In index.html the body map is replaced by a virtual consultation that runs entirely in place, with no page loads. See **Treatment Finder** below. index2.html keeps the list version. |
 | 5 | Wellness / Face / Body tiles | CHANGED | Replaces the 8 rounded navy cards and the "Med Spa and Wellness Services / View all services" block. The tiles touch edge to edge (`gap: 0`) and have square corners. Each tile reveals its treatment list on hover or focus in a **see-through dark blue panel** (blurred photo behind, white text, gold top rule) on `index.html` desktop. `index2.html` and touch screens keep the light panel with navy text. On touch screens the list is always shown. |
 | 6 | Authority banner | ADDED | A linear banner: 4.9 rating (92 reviews), 18+ staff, 50+ combined years, 3,000+ clients. All figures come from the live site. |
-| 7 | Why choose Vita Pure | CHANGED | Merges the old 3-icon "Why Choose" row with the "Premier MedSpa" block, next to a Vita Pure laser treatment photo on `index.html` (was the team photo, which `index2.html` still uses). |
+| 7 | Why choose Vita Pure | CHANGED | Merges the old 3-icon "Why Choose" row with the "Premier MedSpa" block, next to a MOXI laser treatment photo on `index.html` (was the team photo, which `index2.html` still uses). |
 | 8 | Google reviews | CHANGED | Two rows: row 1 moves left, row 2 moves right. It pauses on hover or focus and has a Pause/Play button. It goes static when the visitor has reduced motion turned on. |
 | 9 | Resources | KEPT + MOVED | The same 3 blog posts, moved to the bottom. |
 | 10 | Closing CTA | CHANGED | Replaces the second contact form. Headline "Your best self starts with one visit", three numbered first-visit steps (book, meet your provider, relax in your suite), Book your visit + call/text, and the two live offers: $20 off first IV and Cherry financing. Uses the live "Why Choose" IV photo. |
@@ -62,10 +62,12 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
   - `submitted_at`, `source`, `page_url`
 - [ ] **Map the fields:** in the workflow, map `concerns_summary` to one **Multi-line text** custom field. It is pre-formatted, grouped by area, for the team and for email merges.
 - [ ] **Test submission:** send one real test. The script tries JSON first and falls back to a form-encoded no-cors POST if the browser blocks it (CORS).
-- [ ] **Concern lists need the client's final sign-off.** They live in `CONSULTATION_DATA` (female: 16 areas, male: 13), one line of text per concern. Each was checked against Vita Pure's live service pages and emsellarva.com on 2026-12-08, and only concerns those pages support for that body area are listed. Left out because the pages don't mention them:
-  - **Skin:** tattoo removal, cherry angiomas / red spots, spider veins, rosacea, freckles, dry, sensitive, rough, or crepey skin.
+- [ ] **Confirm the four laser services are launched:** BBL HEROic, MOXI, HALO TRIBRID and ClearV have live pages but are not in the live menu. They were added to the Face menu and tile (ClearV is also under Body) on both versions. They also support the Chest area and the freckles, redness, vein, red-spot, dull and crepey skin concerns in the Treatment Finder.
+- [ ] **MOXI photo:** it comes from the Vita Pure media library but looks AI-edited, and the patient has no visible eye protection. Ask the client to approve it or send a real one.
+- [ ] **Concern lists need the client's final sign-off.** They live in `CONSULTATION_DATA` (female: 17 areas, male: 14), one line of text per concern. Each was checked against Vita Pure's live service pages and emsellarva.com on 2026-12-08, and only concerns those pages support for that body area are listed. Left out because the pages don't mention them:
+  - **Skin:** tattoo removal, dry or sensitive skin, varicose veins (the ClearV page says to see a vein specialist).
   - **Face and neck:** drooping forehead, smile lines (nasolabial folds), neck bands, dry eyes, under-eye hollows.
-  - **Body:** pain management, saddlebags, flat or sagging buttocks, fat or muscle tone on the arms, anything on the chest.
+  - **Body:** pain management, saddlebags, flat or sagging buttocks, fat or muscle tone on the arms, chest concerns other than skin and veins.
   - **Intimate:** vaginal rejuvenation, laxity, or dryness, painful intercourse, large labia. Pelvic floor is female only, because the pages don't mention treating men.
 
   Pins are placed as percentages per view (`views` in `CONSULTATION_DATA`). Keep them far enough apart on phones that their 44px tap areas don't overlap.

@@ -35,7 +35,7 @@
   /* ------------------------------------------------------------------
      2. CONSULTATION DATA
      regions:  id -> { label, concerns[] }. Only concerns that Vita Pure's own service
-               pages say they treat, for that body area (checked 2026-12-08). Don't add one the clinic can't treat.
+               pages say they treat, for that body area (checked 2026-12-08, including the BBL HEROic, MOXI, HALO TRIBRID and ClearV pages). Don't add one the clinic can't treat.
      views:    front / back / head. Each hotspot: { region, x, y } with x / y as a percentage
                of the drawing (0-100). A hotspot with zoom: "head" opens the face close-up.
      ------------------------------------------------------------------ */
@@ -43,29 +43,31 @@
     female: {
       label: "Female",
       regions: {
-        face_upper: { label: "Upper Face", concerns: ["Fine Lines", "Wrinkles", "Forehead Lines", "Frown Lines (11's)", "Sagging Skin", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Hyperpigmentation", "Melasma", "Dark Spots", "Sun Damage"] },
+        face_upper: { label: "Upper Face", concerns: ["Fine Lines", "Wrinkles", "Forehead Lines", "Frown Lines (11's)", "Sagging Skin", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Hyperpigmentation", "Melasma", "Dark Spots", "Sun Damage", "Freckles", "Dull Skin", "Crepey Skin", "Rosacea or Redness", "Broken Capillaries or Spider Veins"] },
         eyes: { label: "Eyes, Lashes & Brows", concerns: ["Crow's Feet", "Short or Thin Lashes", "Thin or Undefined Brows", "Unwanted Brow Hair"] },
-        face_mid: { label: "Midface", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loss of Facial Volume", "Undefined Cheekbones", "Lack of Muscle Tone", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Melasma", "Dark Spots", "Sun Damage", "Unwanted Hair"] },
-        face_lower: { label: "Lower Face", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Undefined Jawline", "Excess Fat", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Melasma", "Dark Spots", "Sun Damage", "Unwanted Hair"] },
+        face_mid: { label: "Midface", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loss of Facial Volume", "Undefined Cheekbones", "Lack of Muscle Tone", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Melasma", "Dark Spots", "Sun Damage", "Freckles", "Dull Skin", "Crepey Skin", "Rosacea or Redness", "Broken Capillaries or Spider Veins", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
+        face_lower: { label: "Lower Face", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Undefined Jawline", "Excess Fat", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Melasma", "Dark Spots", "Sun Damage", "Freckles", "Dull Skin", "Crepey Skin", "Rosacea or Redness", "Broken Capillaries or Spider Veins", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
         lips_chin: { label: "Lips & Chin", concerns: ["Lip Enhancement", "Thin Lips", "Dry Lips", "Unwanted Lip or Chin Hair"] },
-        neck: { label: "Neck", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loose Skin Under the Chin", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Sun Damage", "Unwanted Hair"] },
+        neck: { label: "Neck", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loose Skin Under the Chin", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Sun Damage", "Dark Spots", "Freckles", "Dull Skin", "Crepey Skin", "Redness", "Broken Capillaries or Spider Veins", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
+        chest: { label: "Chest", concerns: ["Fine Lines", "Wrinkles", "Crepey Skin", "Uneven Skin Tone", "Uneven Skin Texture", "Sun Damage", "Dark Spots", "Freckles", "Redness", "Broken Capillaries or Spider Veins", "Red Spots (Cherry Angiomas)"] },
         wellness: { label: "Overall Wellness", concerns: ["Fatigue or Low Energy", "Weight Loss", "Dehydration", "Hormone Imbalance", "Menopause Symptoms", "Low Libido", "Mood Swings", "Poor Sleep", "Brain Fog", "Immune Support", "Inflammation", "Athletic Recovery", "Hair, Skin & Nail Health"] },
-        arms: { label: "Arms", concerns: ["Sagging Skin", "Wrinkles", "Stretch Marks", "Cellulite", "Uneven Skin Tone", "Uneven Skin Texture", "Sun Damage", "Unwanted Arm Hair", "Unwanted Underarm Hair"] },
-        hands: { label: "Hands", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Uneven Skin Texture", "Sun Damage", "Unwanted Hair"] },
-        abdomen: { label: "Abdomen", concerns: ["Excess Fat", "Weight Loss", "Loose Skin", "Stretch Marks", "Cellulite", "Lack of Muscle Tone", "Wrinkles", "Unwanted Hair"] },
+        arms: { label: "Arms", concerns: ["Sagging Skin", "Wrinkles", "Stretch Marks", "Cellulite", "Uneven Skin Tone", "Uneven Skin Texture", "Sun Damage", "Dark Spots", "Freckles", "Crepey Skin", "Red Spots (Cherry Angiomas)", "Unwanted Arm Hair", "Unwanted Underarm Hair"] },
+        hands: { label: "Hands", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Uneven Skin Texture", "Sun Damage", "Uneven Skin Tone", "Dark Spots", "Freckles", "Crepey Skin", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
+        abdomen: { label: "Abdomen", concerns: ["Excess Fat", "Weight Loss", "Loose Skin", "Stretch Marks", "Cellulite", "Lack of Muscle Tone", "Wrinkles", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
         flanks: { label: "Flanks & Love Handles", concerns: ["Loose Skin", "Cellulite", "Uneven Skin Texture"] },
         pelvic: { label: "Pelvic Floor & Bikini", concerns: ["Urinary Incontinence (Bladder Leaks)", "Frequent or Sudden Urge to Urinate", "Weak Pelvic Floor", "Unwanted Bikini Hair"] },
-        upper_back: { label: "Back", concerns: ["Excess Fat", "Sagging Skin", "Wrinkles", "Acne", "Acne Scarring", "Uneven Skin Tone", "Sun Damage", "Unwanted Hair"] },
+        upper_back: { label: "Back", concerns: ["Excess Fat", "Sagging Skin", "Wrinkles", "Acne", "Acne Scarring", "Uneven Skin Tone", "Sun Damage", "Uneven Skin Texture", "Dark Spots", "Freckles", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
         buttocks: { label: "Buttocks", concerns: ["Excess Fat Under the Buttocks", "Cellulite", "Sagging Skin", "Stretch Marks", "Uneven Skin Texture", "Unwanted Hair"] },
-        thighs: { label: "Thighs", concerns: ["Excess Fat", "Cellulite", "Sagging Skin", "Stretch Marks", "Lack of Muscle Tone", "Uneven Skin Texture", "Sun Damage", "Unwanted Hair"] },
-        legs: { label: "Knees & Lower Legs", concerns: ["Excess Fat", "Sagging Skin", "Lack of Muscle Tone", "Unwanted Hair"] }
+        thighs: { label: "Thighs", concerns: ["Excess Fat", "Cellulite", "Sagging Skin", "Stretch Marks", "Lack of Muscle Tone", "Uneven Skin Texture", "Sun Damage", "Uneven Skin Tone", "Dark Spots", "Freckles", "Spider Veins", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
+        legs: { label: "Knees & Lower Legs", concerns: ["Excess Fat", "Sagging Skin", "Lack of Muscle Tone", "Uneven Skin Tone", "Uneven Skin Texture", "Sun Damage", "Dark Spots", "Freckles", "Crepey Skin", "Spider Veins", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] }
       },
       views: {
         front: {
           art: "femaleFront",
           hotspots: [
             { region: "head", zoom: "head", x: 50, y: 7.2 },
-            { region: "wellness", x: 50, y: 21.3 },
+            { region: "chest", x: 41, y: 26.8 },
+            { region: "wellness", x: 58, y: 20 },
             { region: "arms", x: 72.5, y: 30 },
             { region: "hands", x: 78, y: 50.4 },
             { region: "abdomen", x: 50, y: 35.5 },
@@ -105,26 +107,28 @@
     male: {
       label: "Male",
       regions: {
-        face_upper: { label: "Upper Face", concerns: ["Fine Lines", "Wrinkles", "Forehead Lines", "Frown Lines (11's)", "Crow's Feet", "Sagging Skin", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Hyperpigmentation", "Dark Spots", "Sun Damage"] },
-        face_mid: { label: "Midface", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loss of Facial Volume", "Undefined Cheekbones", "Lack of Muscle Tone", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Dark Spots", "Sun Damage", "Unwanted Hair"] },
-        face_lower: { label: "Lower Face", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Undefined Jawline", "Excess Fat", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Dark Spots", "Sun Damage", "Unwanted Hair"] },
-        neck: { label: "Neck", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loose Skin Under the Chin", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Sun Damage", "Unwanted Hair"] },
+        face_upper: { label: "Upper Face", concerns: ["Fine Lines", "Wrinkles", "Forehead Lines", "Frown Lines (11's)", "Crow's Feet", "Sagging Skin", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Hyperpigmentation", "Dark Spots", "Sun Damage", "Freckles", "Dull Skin", "Crepey Skin", "Rosacea or Redness", "Broken Capillaries or Spider Veins"] },
+        face_mid: { label: "Midface", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loss of Facial Volume", "Undefined Cheekbones", "Lack of Muscle Tone", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Dark Spots", "Sun Damage", "Freckles", "Dull Skin", "Crepey Skin", "Rosacea or Redness", "Broken Capillaries or Spider Veins", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
+        face_lower: { label: "Lower Face", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Undefined Jawline", "Excess Fat", "Loss of Facial Volume", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Clogged Pores", "Hyperpigmentation", "Dark Spots", "Sun Damage", "Freckles", "Dull Skin", "Crepey Skin", "Rosacea or Redness", "Broken Capillaries or Spider Veins", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
+        neck: { label: "Neck", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Loose Skin Under the Chin", "Acne", "Acne Scarring", "Uneven Skin Tone", "Uneven Skin Texture", "Large Pores", "Sun Damage", "Dark Spots", "Freckles", "Dull Skin", "Crepey Skin", "Redness", "Broken Capillaries or Spider Veins", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
+        chest: { label: "Chest", concerns: ["Fine Lines", "Wrinkles", "Crepey Skin", "Uneven Skin Tone", "Uneven Skin Texture", "Sun Damage", "Dark Spots", "Freckles", "Redness", "Broken Capillaries or Spider Veins", "Red Spots (Cherry Angiomas)"] },
         wellness: { label: "Overall Wellness", concerns: ["Fatigue or Low Energy", "Weight Loss", "Dehydration", "Hormone Imbalance", "Low Libido", "Loss of Muscle Mass", "Low Mood", "Poor Sleep", "Brain Fog", "Immune Support", "Inflammation", "Athletic Recovery"] },
-        arms: { label: "Arms", concerns: ["Sagging Skin", "Wrinkles", "Stretch Marks", "Uneven Skin Tone", "Uneven Skin Texture", "Sun Damage", "Unwanted Arm Hair", "Unwanted Underarm Hair"] },
-        hands: { label: "Hands", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Uneven Skin Texture", "Sun Damage", "Unwanted Hair"] },
-        abdomen: { label: "Abdomen", concerns: ["Excess Fat", "Weight Loss", "Loose Skin", "Stretch Marks", "Lack of Muscle Tone", "Wrinkles", "Unwanted Hair"] },
+        arms: { label: "Arms", concerns: ["Sagging Skin", "Wrinkles", "Stretch Marks", "Uneven Skin Tone", "Uneven Skin Texture", "Sun Damage", "Dark Spots", "Freckles", "Crepey Skin", "Red Spots (Cherry Angiomas)", "Unwanted Arm Hair", "Unwanted Underarm Hair"] },
+        hands: { label: "Hands", concerns: ["Fine Lines", "Wrinkles", "Sagging Skin", "Uneven Skin Texture", "Sun Damage", "Uneven Skin Tone", "Dark Spots", "Freckles", "Crepey Skin", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
+        abdomen: { label: "Abdomen", concerns: ["Excess Fat", "Weight Loss", "Loose Skin", "Stretch Marks", "Lack of Muscle Tone", "Wrinkles", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
         flanks: { label: "Flanks & Love Handles", concerns: ["Loose Skin", "Cellulite", "Uneven Skin Texture"] },
-        upper_back: { label: "Back", concerns: ["Excess Fat", "Sagging Skin", "Wrinkles", "Acne", "Acne Scarring", "Uneven Skin Tone", "Sun Damage", "Unwanted Hair"] },
+        upper_back: { label: "Back", concerns: ["Excess Fat", "Sagging Skin", "Wrinkles", "Acne", "Acne Scarring", "Uneven Skin Tone", "Sun Damage", "Uneven Skin Texture", "Dark Spots", "Freckles", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
         buttocks: { label: "Buttocks", concerns: ["Excess Fat Under the Buttocks", "Cellulite", "Sagging Skin", "Stretch Marks", "Uneven Skin Texture", "Unwanted Hair"] },
-        thighs: { label: "Thighs", concerns: ["Excess Fat", "Cellulite", "Sagging Skin", "Stretch Marks", "Lack of Muscle Tone", "Uneven Skin Texture", "Sun Damage", "Unwanted Hair"] },
-        legs: { label: "Knees & Lower Legs", concerns: ["Excess Fat", "Sagging Skin", "Lack of Muscle Tone", "Unwanted Hair"] }
+        thighs: { label: "Thighs", concerns: ["Excess Fat", "Cellulite", "Sagging Skin", "Stretch Marks", "Lack of Muscle Tone", "Uneven Skin Texture", "Sun Damage", "Uneven Skin Tone", "Dark Spots", "Freckles", "Spider Veins", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] },
+        legs: { label: "Knees & Lower Legs", concerns: ["Excess Fat", "Sagging Skin", "Lack of Muscle Tone", "Uneven Skin Tone", "Uneven Skin Texture", "Sun Damage", "Dark Spots", "Freckles", "Crepey Skin", "Spider Veins", "Red Spots (Cherry Angiomas)", "Unwanted Hair"] }
       },
       views: {
         front: {
           art: "maleFront",
           hotspots: [
             { region: "head", zoom: "head", x: 50, y: 7.2 },
-            { region: "wellness", x: 50, y: 21.5 },
+            { region: "chest", x: 38, y: 26.7 },
+            { region: "wellness", x: 59, y: 20.2 },
             { region: "arms", x: 83.3, y: 35 },
             { region: "hands", x: 88.3, y: 50.5 },
             { region: "abdomen", x: 50, y: 35.5 },
