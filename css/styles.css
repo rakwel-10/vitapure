@@ -603,8 +603,8 @@ strong { font-weight: 500; }
   background: var(--tile-panel, rgba(255, 255, 255, 0.92));
   -webkit-backdrop-filter: var(--tile-panel-filter, blur(6px));
   backdrop-filter: var(--tile-panel-filter, blur(6px));
-  color: var(--navy);
-  box-shadow: inset 0 3px 0 var(--gold);
+  color: var(--tile-panel-text, var(--navy));
+  box-shadow: inset 0 3px 0 var(--tile-panel-edge, var(--gold));
 }
 .tile:hover .tile__list,
 .tile:focus-within .tile__list,
@@ -626,11 +626,13 @@ strong { font-weight: 500; }
    -------------------------------------------------------------------------- */
 .tile__label { display: none; }
 @media (hover: hover) and (min-width: 861px) {
-  /* See-through glass: the photo shows, softly blurred and brightened so navy text stays readable.
-     Lower the 0.6 for a clearer panel, raise it for a whiter one. */
+  /* See-through glass: the photo shows, softly blurred and dimmed so white text stays readable.
+     Lower the 0.5 for a clearer panel, raise it for a darker one. */
   .tiles--fade {
-    --tile-panel: rgba(255, 255, 255, 0.6);
-    --tile-panel-filter: blur(5px) brightness(1.15);
+    --tile-panel: rgba(0, 0, 0, 0.5);
+    --tile-panel-filter: blur(5px) brightness(0.85);
+    --tile-panel-text: var(--white);
+    --tile-panel-edge: var(--gold-light);
   }
   .tiles--fade .tile__label {
     display: block;
@@ -655,17 +657,18 @@ strong { font-weight: 500; }
     background: var(--tile-panel);
     -webkit-backdrop-filter: var(--tile-panel-filter);
     backdrop-filter: var(--tile-panel-filter);
-    color: var(--navy);
-    box-shadow: inset 0 3px 0 var(--gold);
+    color: var(--tile-panel-text);
+    box-shadow: inset 0 3px 0 var(--tile-panel-edge);
     opacity: 0;
     pointer-events: none; /* still reachable by keyboard; focus reveals it */
     transition: opacity 0.35s ease;
   }
   .tiles--fade .tile__list { max-height: none; margin-top: 1rem; transition: none; }
-  .tiles--fade .tile__list a { border-bottom-color: rgba(18, 41, 71, 0.28); font-weight: 500; }
-  /* Gold text is too faint on glass, so links stay navy and the line darkens instead */
-  .tiles--fade .tile__title a:hover { color: var(--navy); }
-  .tiles--fade .tile__list a:hover { color: var(--navy); border-bottom-color: var(--navy); }
+  .tiles--fade .tile__list a { border-bottom-color: rgba(255, 255, 255, 0.35); color: var(--white); }
+  /* Links stay white on hover (gold is too faint on glass); the line brightens instead */
+  .tiles--fade .tile__title a:hover { color: var(--white); }
+  .tiles--fade .tile__list a:hover { color: var(--white); border-bottom-color: var(--white); }
+  .tiles--fade .tile__body a:focus-visible { outline-color: var(--white); }
   .tiles--fade .tile::after { transition: background-color 0.35s ease; }
 
   .tiles--fade .tile:hover .tile__body,
