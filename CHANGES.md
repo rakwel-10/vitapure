@@ -67,7 +67,7 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
   - male: 14 areas
   - each concern is one line of text
 
-  Pins are placed as percentages per view (`VIEWS`).
+  Pins are placed as percentages per view (`views` in `CONSULTATION_DATA`). Keep them far enough apart on phones that their 44px tap areas don't overlap.
 - [ ] **Spam protection:** the form has a hidden honeypot field and a 2.5-second minimum fill time. Add reCAPTCHA in GHL if spam appears.
 - [ ] **Unused photo:** `assets/img/vitapurebody.jpg` (the client photo used by the old body map) is no longer used by index.html.
 
@@ -88,6 +88,7 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 
 ## Design notes
 - **Colors** come from the live theme: navy `#122947`, gold `#94731c`, and light gold `#c2a557`. White button text needs the darker gold `#8a6a14` to meet AA contrast; the brand gold reaches only 4.44:1.
+- **Larger text**, per the client, who found small text hard to read. Body text is 19-20px in regular weight (was 17px light); menus, buttons, and lists are 18px; nothing visible is below 16px. Sizes are set by the `--step-*` variables at the top of `css/styles.css`. Keep the 16px minimum when porting.
 - **No rounded corners** anywhere, per the client.
 - **Hovers are light**, per the client: gold buttons hover to light gold `#c2a557` with navy text, and the tile panels hover to white.
 - **The concern list has no 01–06 numbers**, unlike the reference site. The concerns aren't a sequence; each row carries its Wellness/Face/Body tag instead.

@@ -64,11 +64,11 @@
           hotspots: [
             { region: "head", zoom: "head", x: 50, y: 7 },
             { region: "wellness", x: 50, y: 24 },
-            { region: "arms", x: 70.5, y: 33 },
-            { region: "abdomen", x: 50, y: 36.5 },
-            { region: "flanks", x: 63, y: 42.5 },
-            { region: "pelvic", x: 50, y: 49 },
-            { region: "thighs", x: 59, y: 58 },
+            { region: "arms", x: 71, y: 31.5 },
+            { region: "abdomen", x: 50, y: 35.5 },
+            { region: "flanks", x: 35, y: 42.5 },
+            { region: "pelvic", x: 50, y: 49.5 },
+            { region: "thighs", x: 59, y: 60 },
             { region: "legs", x: 59, y: 79 }
           ]
         },
@@ -121,13 +121,13 @@
           art: "maleFront",
           hotspots: [
             { region: "head", zoom: "head", x: 50, y: 7 },
-            { region: "wellness", x: 50, y: 21 },
-            { region: "chest", x: 60, y: 27 },
-            { region: "arms", x: 75, y: 36 },
-            { region: "abdomen", x: 50, y: 38 },
-            { region: "flanks", x: 64, y: 44 },
-            { region: "pelvic", x: 50, y: 50 },
-            { region: "thighs", x: 59, y: 60 },
+            { region: "wellness", x: 50, y: 20 },
+            { region: "chest", x: 63, y: 28 },
+            { region: "arms", x: 75, y: 37.5 },
+            { region: "abdomen", x: 50, y: 37 },
+            { region: "flanks", x: 35, y: 44.5 },
+            { region: "pelvic", x: 50, y: 52 },
+            { region: "thighs", x: 59, y: 62 },
             { region: "legs", x: 60, y: 80 }
           ]
         },
