@@ -1,0 +1,92 @@
+# Deploys the VitaPure mockup to wellnessrva.com (GoDaddy cPanel hosting) over
+# FTPS on every push to main, or by hand from the Actions tab ("Run workflow").
+#
+# Needs four repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER      p3plzcpnl505168.prod.phx3.secureserver.net (host only, no ftp://)
+#   FTP_USERNAME    the cPanel FTP account, e.g. vitapurev2@wellnessrva.com
+#   FTP_PASSWORD    its password
+#   FTP_SERVER_DIR  "/" - the FTP account opens straight into public_html/wellnessrva.com
+#
+# Only changed files are sent: the action keeps .ftp-deploy-sync-state.json on
+# the server to know what is already there. It never deletes files it did not
+# upload itself.
+
+name: Deploy to GoDaddy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-godaddy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Secrets pasted into GitHub easily pick up a stray space, line break or
+      # ftp:// prefix. Tidy them once here; later steps read the tidy copies.
+      - name: Tidy FTP settings
+        env:
+          SERVER: ${{ secrets.FTP_SERVER }}
+          USER: ${{ secrets.FTP_USERNAME }}
+          PASS: ${{ secrets.FTP_PASSWORD }}
+          DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          trim() { printf '%s' "$1" | tr -d '\r\n' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'; }
+          SERVER=$(trim "$SERVER" | sed 's#^[a-zA-Z]*://##; s#/.*$##; s#:21$##' | LC_ALL=C tr -cd 'A-Za-z0-9.-' | tr 'A-Z' 'a-z')
+          USER=$(trim "$USER"); PASS=$(printf '%s' "$PASS" | tr -d '\r\n')
+          DIR=$(trim "$DIR" | LC_ALL=C tr -cd 'A-Za-z0-9._/-'); [ -z "$DIR" ] && DIR=/
+          case "$DIR" in /*) ;; *) DIR="/$DIR" ;; esac
+          case "$DIR" in */) ;; *) DIR="$DIR/" ;; esac
+          echo "::add-mask::$USER"; echo "::add-mask::$PASS"
+          [ "$SERVER" = "p3plzcpnl505168.prod.phx3.secureserver.net" ] \
+            || echo "::warning::FTP_SERVER is not the expected GoDaddy server name (p3plzcpnl505168.prod.phx3.secureserver.net)."
+          {
+            echo "FTP_HOST=$SERVER"
+            echo "FTP_USER=$USER"
+            echo "FTP_PASS<<__END_FTP_PASS__"; echo "$PASS"; echo "__END_FTP_PASS__"
+            echo "FTP_DIR=$DIR"
+          } >> "$GITHUB_ENV"
+
+      # The same hosting account serves bostonc.com and other client sites.
+      # Before uploading, log in and look at the target folder. Refuse if it is
+      # the top of the account (contains public_html) or another site's folder
+      # (has a homepage that is not this mockup).
+      - name: Check target folder
+        run: |
+          printf 'machine %s login %s password %s\n' "$FTP_HOST" "$FTP_USER" "$FTP_PASS" > "$RUNNER_TEMP/netrc"
+          FTP="curl -sS --ssl-reqd --netrc-file $RUNNER_TEMP/netrc"
+          if ! LIST=$($FTP --list-only "ftp://$FTP_HOST$FTP_DIR" 2>"$RUNNER_TEMP/err"); then
+            echo "::error::Could not log in and list $FTP_DIR over FTPS. curl said: $(tr '\n' ' ' < "$RUNNER_TEMP/err")"
+            exit 1
+          fi
+          echo "Folder contents:"; echo "$LIST"
+          if echo "$LIST" | grep -qx 'public_html'; then
+            echo "::error::$FTP_DIR is the top of the hosting account, not the wellnessrva.com folder."; exit 1
+          fi
+          if echo "$LIST" | grep -qx 'index.html\|index.php'; then
+            if ! $FTP "ftp://$FTP_HOST${FTP_DIR}index.html" 2>/dev/null | grep -q 'treatment-finder'; then
+              echo "::error::$FTP_DIR already has a homepage that is not this mockup - refusing to overwrite it."; exit 1
+            fi
+          fi
+          echo "Target folder looks right: $FTP_DIR"
+
+      - uses: actions/checkout@v4
+
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ env.FTP_HOST }}
+          username: ${{ env.FTP_USER }}
+          password: ${{ env.FTP_PASS }}
+          server-dir: ${{ env.FTP_DIR }}
+          protocol: ftps
+          port: 21
+          timeout: 600000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            CHANGES.md

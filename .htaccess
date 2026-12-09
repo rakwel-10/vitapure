@@ -1,0 +1,24 @@
+# VitaPure mockup on wellnessrva.com: GoDaddy (Apache) settings.
+# Not part of the WordPress port.
+
+# Send visitors to https.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Pages, scripts and styles change with every deploy: browsers check for a
+  # newer copy on each visit. Images keep normal caching.
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # This is a review mockup, not the live site: keep it out of search results.
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# The deploy keeps its own record of uploaded files here.
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
