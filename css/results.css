@@ -31,22 +31,25 @@
 .rs-restart:hover { color: var(--gold-ink); }
 
 /* ---------- Intro ---------- */
-/* Narrow screens: the intro is a full-width band above the rows */
+/* [REVAMP:CHANGED] A short, centered band, so the first concern row shows
+   above the fold and invites a scroll. */
 .rs-intro {
   margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
   background: var(--mist); border-bottom: 1px solid var(--line);
+  text-align: center;
 }
-.rs-intro__inner { padding-block: clamp(3rem, 7vw, 5.5rem); max-width: 52rem; }
+.rs-intro__inner { padding-block: clamp(2rem, 4vw, 3rem); max-width: 48rem; margin-inline: auto; }
 .rs-intro__title { overflow-wrap: anywhere; }
+.rs-intro .rs-actions { justify-content: center; margin-top: 1.5rem; }
 .rs-intro__kicker { color: var(--gold-ink); font-weight: 500; font-size: var(--step-ui); }
 .rs-intro__title {
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   font-family: var(--font-display); font-weight: 300;
-  font-size: var(--step-4); line-height: 1.05; letter-spacing: -0.03em;
+  font-size: clamp(2.5rem, 1.4rem + 2.6vw, 4.25rem); line-height: 1.05; letter-spacing: -0.03em;
 }
-.rs-intro__lead { margin-top: 1.5rem; max-width: 40rem; font-size: var(--step-1); line-height: 1.5; color: var(--text-soft); }
+.rs-intro__lead { margin: 1rem auto 0; max-width: 42rem; font-size: var(--step-1); line-height: 1.5; color: var(--text-soft); }
 .rs-intro__lead strong { color: var(--navy); font-weight: 500; }
-.rs-intro__note { margin-top: 0.75rem; color: var(--text-soft); }
+.rs-intro__note { margin-top: 0.5rem; color: var(--text-soft); }
 
 /* ---------- Concern rows ---------- */
 .rs-rows { padding-block: clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 5rem); }
@@ -58,6 +61,7 @@
   border-bottom: 1px solid var(--line);
 }
 .rs-row:last-child { border-bottom: 0; }
+.rs-row:first-child { padding-top: clamp(1rem, 2vw, 1.5rem); } /* first concern sits close to the intro */
 .rs-row > * { min-width: 0; } /* lets the card track scroll instead of widening the page */
 .rs-row__intro { display: flex; flex-direction: column; align-items: flex-start; }
 .rs-row__title {
@@ -97,38 +101,6 @@
   .rs-row { grid-template-columns: 1fr; }
   .rs-row__nav { order: 3; }
 }
-/* [REVAMP:CHANGED] Wide screens: 40/60 split. The intro (name, areas, buttons) sits on
-   the left and stays in view; each concern row stacks its heading above its cards on the right. */
-@media (min-width: 1100px) {
-  .rs-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    column-gap: clamp(3rem, 5vw, 6rem);
-    align-items: start;
-    padding-block: clamp(2.5rem, 4vw, 4rem);
-  }
-  .rs-intro {
-    margin-inline: 0; padding: clamp(2rem, 3vw, 3rem);
-    border: 0; border-top: 3px solid var(--gold);
-  }
-  .rs-intro__inner { padding-block: 0; }
-  .rs-intro__title { font-size: clamp(2.75rem, 1rem + 3.2vw, 4.75rem); }
-  .rs-intro__lead { font-size: var(--step-1); }
-  .rs-rows { padding-block: 0; }
-  .rs-row { grid-template-columns: 1fr; gap: 1.25rem; }
-  .rs-row:first-child { padding-top: 0; }
-  .rs-row__intro {
-    display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; align-items: end;
-  }
-  .rs-row__intro > :not(.rs-row__nav) { grid-column: 1; }
-  .rs-row__nav { grid-column: 2; grid-row: 1 / span 3; padding-top: 0; }
-  .rs-track { --cards: 2; }
-}
-@media (min-width: 1100px) and (min-height: 720px) {
-  .rs-intro { position: sticky; top: 1.5rem; }
-}
-@media (min-width: 1800px) { .rs-track { --cards: 3; } }
-
 @media (max-width: 640px) {
   .rs-track { grid-auto-columns: 86%; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
 }

@@ -70,7 +70,7 @@
     var name = (d.first_name || "").trim();
 
     var html =
-      // Wide screens: intro on the left (40%, stays in view), concern rows on the right (60%)
+      // Short centered intro band, then the concern rows
       '<div class="rs-layout container">' +
       '<section class="rs-intro"><div class="rs-intro__inner">' +
       '<p class="rs-intro__kicker">Your personal treatment plan</p>' +
