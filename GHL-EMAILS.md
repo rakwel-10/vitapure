@@ -33,7 +33,7 @@ Workflow: **WellnessRVA - Treatment Finder Leads**, step "Notify clinic team" (S
 > **Newsletter opt-in:** {{inboundWebhookRequest.newsletter_opt_in}} · **SMS opt-in:** {{inboundWebhookRequest.sms_opt_in}}
 >
 > **What they'd like to improve and what the website recommended:**
-> {{inboundWebhookRequest.recommendations_html}}
+> {{inboundWebhookRequest.recommendations_summary}}
 >
 > The full list is also on the contact record, in the Treatment Finder fields.
 
@@ -67,17 +67,12 @@ This replies to the lead's own request, so it goes to everyone, whether or not t
 
 ## 3. Nurture series (one per concern tag)
 
-### How it's set up in GHL
-- **One workflow per tag**, named "WellnessRVA - Nurture - tf-aging" and so on.
-  - **Trigger:** Contact Tag Added = that tag.
-  - **Filter:** the contact opted in to emails.
-  - **Steps:** Wait 2 days → Email 1 → Wait 4 days → Email 2 → Wait 6 days → Email 3.
-- **Stop rule:** add the goal event "Appointment booked" (or a "booked" tag from Boulevard), so anyone who books leaves the series.
-- **Decision for the client: leads with several concerns.** One lead can carry 3 or 4 nurture tags, and would then get several series at once. The options are:
-  1. Send only the series for their **first** concern, in head-to-toe order.
-  2. Run every series, but **start each one a week after the last**.
-
-  We suggest option 1. It's simpler, and every email still ends with an invitation to talk about everything at the consultation.
+### How it's set up in GHL (decided; the client can still change it)
+- **One series per lead:** only the group of the **first concern they picked**, their top priority. The website sends it as `nurture_tag`, e.g. `tf-pigment`. Every concern tag is still added to the contact, so you can segment later.
+- **Who gets it:** every Treatment Finder lead. The form's fine print says Vita Pure may email them "about your consultation and the treatments you picked", and every email has an unsubscribe link. The newsletter checkbox is kept for the general newsletter.
+- **Where it lives:** in the same workflow, "WellnessRVA - Treatment Finder Leads", after the plan email. An If/Else step on `nurture_tag` gives 12 branches. Each branch runs Wait 2 days → Email 1 → Wait 4 days → Email 2 → Wait 6 days → Email 3.
+- **Stop rule:** the team adds the tag **tf-booked** when the person books, and a workflow Goal ends the series. Bookings happen in Boulevard, which GHL can't see.
+- Step-by-step setup: GHL-SETUP.md. Ready-to-paste email HTML: the emails/ folder.
 
 Each email is short on purpose: one idea and one button. Every treatment named is one that Vita Pure's own service page says treats that concern.
 
@@ -280,6 +275,6 @@ Subject: Find the right drip for you
 ## For the client to approve
 1. Who receives the team notification.
 2. The wording of the plan email and each nurture email.
-3. Several concerns per lead: first concern only (suggested), or staggered series.
-4. The goal or stop rule: which Boulevard signal marks a contact as booked.
+3. Several concerns per lead: set to the first concern picked only. Change if they prefer every series, spaced out.
+4. Stop rule: the team adds the tf-booked tag when someone books.
 5. Brand names (BOTOX®, Purepell, MOXI, HALO TRIBRID, Morpheus8 and so on): check they match how Vita Pure is allowed to advertise them.

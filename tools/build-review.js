@@ -218,7 +218,7 @@ footer { padding: 2rem 0; color: var(--soft); font-size: 17px; }
 
 <section class="part" id="groups"><div class="wrap">
   <h2>3. Email groups</h2>
-  <p>Each concern puts the visitor in one email group. People in a group get a short series of 3 emails about it (part 4), and only if they ticked the box to receive emails.</p>
+  <p>Each concern belongs to one email group. A visitor gets the 3 follow-up emails (part 4) for the group of the <strong>first</strong> concern they picked, their top priority, so nobody gets several series at once. Every email has an unsubscribe link, and the form’s fine print tells them Vita Pure may email them about their consultation and the treatments they picked.</p>
   <table><thead><tr><th class="num">#</th><th>Group</th><th>Concerns that put someone in it</th></tr></thead><tbody>${groups}</tbody></table>
 </div></section>
 
@@ -229,7 +229,7 @@ footer { padding: 2rem 0; color: var(--soft); font-size: 17px; }
   <p style="color:var(--soft)">Sent to everyone right after they submit the Treatment Finder, as a copy of their plan.</p>
   ${planEmail}
   <h3 style="margin-top:3rem">Follow-up emails, by group</h3>
-  <p style="color:var(--soft)">Email 1 is sent 2 days after they submit, email 2 at day 6 and email 3 at day 12. Anyone who books stops getting them.</p>
+  <p style="color:var(--soft)">Email 1 is sent 2 days after they submit, email 2 at day 6 and email 3 at day 12. When someone books, your team adds the tag “tf-booked” to their contact, and the emails stop.</p>
   ${nurture}
 </div></section>
 
@@ -237,7 +237,8 @@ footer { padding: 2rem 0; color: var(--soft); font-size: 17px; }
   <h2>5. Your decisions</h2>
   <ol class="qs">
     <li><strong>Who should get the new-lead alert?</strong> Each Treatment Finder lead sends an email alert with the person’s details and picks. Which inbox or staff member should it go to?</li>
-    <li><strong>Several concerns, several groups.</strong> Someone who picks 4 concerns could land in 4 email groups. Should they get only the emails for their first concern (our suggestion: fewer emails, less overwhelming), or every group’s emails, spaced a week apart?</li>
+    <li><strong>One email series per person.</strong> Someone who picks 4 concerns gets only the emails for the first concern they picked. We set it up this way so nobody is overwhelmed. Tell us if you’d rather send every group’s emails, spaced a week apart.</li>
+    <li><strong>Stopping emails after booking.</strong> Bookings happen in Boulevard, which GoHighLevel can’t see. Your front desk adds the tag “tf-booked” to the contact in GoHighLevel when a Treatment Finder lead books. Does that work for your team?</li>
     <li><strong>Which page is the main weight loss page?</strong> The old “Medical Weight Loss” page now redirects to the homepage, so the website links to the Semaglutide page instead. Is that right?</li>
     <li><strong>The four laser treatments.</strong> Are BBL HEROic, MOXI, HALO TRIBRID and ClearV all available to book now? And is the MOXI photo on the homepage approved?</li>
     <li><strong>Brand names.</strong> Do the treatment and product names (BOTOX®, Purepell, Morpheus8 and the laser names) match how Vita Pure is allowed to advertise them?</li>

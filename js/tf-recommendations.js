@@ -221,6 +221,19 @@
     return out;
   }
 
+  /* [REVAMP:ADDED] The one follow-up email series a lead gets: the group of the
+     first concern they picked (their top priority). GoHighLevel branches on it,
+     so nobody gets several series at once. */
+  function nurtureTag(selections) {
+    for (var i = 0; i < selections.length; i++) {
+      for (var j = 0; j < selections[i].concerns.length; j++) {
+        var t = tagForConcern(selections[i].concerns[j], selections[i].region_id);
+        if (t) return t;
+      }
+    }
+    return "";
+  }
+
   /* selections -> one row per concern, head to toe:
      [{ concern, areas: [labels], treatments: [ids] }] */
   function recommend(selections) {
@@ -268,6 +281,7 @@
     summary: summary,
     summaryHtml: summaryHtml,
     tags: tags,
+    nurtureTag: nurtureTag,
     NURTURE_TAGS: NURTURE_TAGS // read by the client review page (review.html)
   };
 })();

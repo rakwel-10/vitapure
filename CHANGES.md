@@ -65,7 +65,7 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
   - `first_name`, `last_name`, `email`, `phone`
   - `newsletter_opt_in`, `sms_opt_in`
   - `model_selected`, `total_concerns`
-  - `areas`, `concerns_summary`, `recommendations_summary`, `recommendations_html` (same list as HTML, for emails; see GHL-EMAILS.md), `selections_raw`
+  - `areas`, `concerns_summary`, `recommendations_summary`, `recommendations_html` (same list as HTML, for emails; see GHL-EMAILS.md), `nurture_tag` (the one follow-up series: group of the first concern picked; see GHL-SETUP.md), `selections_raw`
   - `tags`: comma-separated, for example `tf-lead,tf-female,tf-face,tf-pigment`
   - `submitted_at`, `source`, `page_url`
 - [ ] **Map the fields** (custom contact fields): `concerns_summary` → Treatment Finder Concerns (multi-line), `recommendations_summary` → Treatment Finder Recommendations (multi-line), `areas` → Treatment Finder Areas, `model_selected` → Treatment Finder Model.

@@ -92,3 +92,5 @@ jobs:
             CHANGES.md
             GHL-EMAILS.md
             tools/**
+            emails/**
+            GHL-SETUP.md

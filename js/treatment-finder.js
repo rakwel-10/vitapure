@@ -643,7 +643,7 @@
       '<label class="tf-check"><input type="checkbox" name="newsletter_opt_in" /><span class="tf-check__box" aria-hidden="true">' + ICON.check + "</span><span>Sign up for our newsletter</span></label>" +
       '<label class="tf-check"><input type="checkbox" name="sms_opt_in" /><span class="tf-check__box" aria-hidden="true">' + ICON.check + "</span>" +
       "<span>I agree to receive text messages from " + BRAND + " about my consultation, appointments, and offers. Message and data rates may apply. Reply STOP to opt out.</span></label>" +
-      '<p class="tf-fine">By clicking “Get My Results,” you agree that ' + BRAND + " may contact you by email and phone about your consultation. " +
+      '<p class="tf-fine">By clicking “Get My Results,” you agree that ' + BRAND + " may contact you by email and phone about your consultation and the treatments you picked. " +
       "If you opted in to text messages, " + BRAND + " may send recurring messages; message frequency varies, message and data rates may apply. " +
       "Reply STOP to opt out or HELP for help at any time. Consent is not a condition of purchase. See our " +
       '<a href="' + esc(TF_CONFIG.PRIVACY_URL) + '" target="_blank" rel="noopener">Privacy Policy</a>.</p>' +
@@ -765,6 +765,8 @@
       recommendations_html: window.VP_RECOMMEND ? window.VP_RECOMMEND.summaryHtml(selections()) : "",
       // GoHighLevel: "Add Contact Tag" step uses this comma-separated list (nurture emails)
       tags: window.VP_RECOMMEND ? window.VP_RECOMMEND.tags(selections(), data().label).join(",") : "tf-lead",
+      // GoHighLevel: which follow-up email series to send (first concern picked), e.g. "tf-pigment"
+      nurture_tag: window.VP_RECOMMEND ? window.VP_RECOMMEND.nurtureTag(selections()) : "",
       selections_raw: selections(),
       source: "Website Treatment Finder",
       page_url: location.href,
