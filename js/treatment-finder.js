@@ -761,6 +761,8 @@
       areas: selections().map(function (s) { return s.region; }).join(", "),
       concerns_summary: compileSummary(),
       recommendations_summary: window.VP_RECOMMEND ? window.VP_RECOMMEND.summary(selections()) : "",
+      // GoHighLevel "your plan" email: the same list as simple HTML paragraphs
+      recommendations_html: window.VP_RECOMMEND ? window.VP_RECOMMEND.summaryHtml(selections()) : "",
       // GoHighLevel: "Add Contact Tag" step uses this comma-separated list (nurture emails)
       tags: window.VP_RECOMMEND ? window.VP_RECOMMEND.tags(selections(), data().label).join(",") : "tf-lead",
       selections_raw: selections(),

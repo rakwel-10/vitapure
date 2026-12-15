@@ -90,3 +90,4 @@ jobs:
             **/.git*/**
             .github/**
             CHANGES.md
+            GHL-EMAILS.md

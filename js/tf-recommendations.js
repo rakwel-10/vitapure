@@ -251,12 +251,22 @@
     }).join("\n");
   }
 
+  /* [REVAMP:ADDED] Same list as simple HTML, for the GoHighLevel "your plan" email
+     (plain line breaks collapse in email). Concern names come from our own list. */
+  function summaryHtml(selections) {
+    return recommend(selections).map(function (row) {
+      return "<p><strong>" + row.concern + "</strong> (" + row.areas.join(", ") + ")<br>" +
+        (row.treatments.length ? row.treatments.map(function (id) { return TREATMENTS[id].name; }).join(", ") : "We’ll discuss options at your consultation") + "</p>";
+    }).join("");
+  }
+
   window.VP_RECOMMEND = {
     TREATMENTS: TREATMENTS,
     BOOK_URL: BOOK_URL,
     STORAGE_KEY: "vitapure-treatment-finder",
     recommend: recommend,
     summary: summary,
+    summaryHtml: summaryHtml,
     tags: tags
   };
 })();
