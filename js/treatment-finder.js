@@ -27,7 +27,7 @@
     // GoHighLevel: Automation > Workflows > Trigger "Inbound Webhook" > copy the URL here.
     // While this is not a real URL, the form logs its payload to the browser console and
     // still redirects, so the whole flow can be tested.
-    GHL_WEBHOOK_URL: "PASTE_GHL_INBOUND_WEBHOOK_URL_HERE",
+    GHL_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/O5q1oqcq6GFHJAfS9xVp/webhook-trigger/FjVBCngaLJ9YLFWNfzS2",
     // Where visitors go after submitting: their personal recommendations page.
     RESULTS_URL: "results.html",
     PRIVACY_URL: "https://www.vitapureinfusions.com/privacy-policy/",
