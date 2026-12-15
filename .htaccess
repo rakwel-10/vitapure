@@ -29,9 +29,9 @@ ErrorDocument 404 /404.html
   RewriteRule \.(env|ini|log|sql|bak|old|orig|swp|sh|yml|yaml|md|lock|config)$ - [R=404,L,NC]
   RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
 
-  # POSTs only to the form endpoint.
+  # POSTs only to the form endpoints (Treatment Finder, client review).
   RewriteCond %{REQUEST_METHOD} =POST
-  RewriteCond %{REQUEST_URI} !^/api/lead\.php$
+  RewriteCond %{REQUEST_URI} !^/api/(lead|revision)\.php$
   RewriteRule ^ - [F]
 </IfModule>
 

@@ -1,8 +1,8 @@
-# Only lead.php is reachable in this folder. config.php (secrets) and the email
+# Only lead.php, revision.php and revisions.php are reachable in this folder. config.php (secrets) and the email
 # data are read by lead.php on the server, never served to browsers.
 <FilesMatch ".*">
   Require all denied
 </FilesMatch>
-<Files "lead.php">
+<FilesMatch "^(lead|revision|revisions)\.php$">
   Require all granted
-</Files>
+</FilesMatch>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your review | Vita Pure IV</title>
+  <!-- Client questionnaire (wellnessrva.com/client-revision). Questions and current content:
+       data.js, built by tools/build-revision.js. Answers save in the browser as the client goes,
+       and "Submit" sends them to ../api/revision.php (stored on the server, read with the
+       deploy key through api/revisions.php). Not part of the WordPress port. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#122947; --navy-2:#1d3a63; --gold:#94731c; --gold-ink:#8a6a14; --mist:#f2f4f7; --line:#dde3ea; --soft:#4a5a70; --green:#1f6b5a; --red:#9b2c2c; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 400 18px/1.6 Outfit, system-ui, sans-serif; color: var(--navy); background: var(--mist); }
+    a { color: var(--navy); text-underline-offset: .2em; }
+    a:hover { color: var(--gold-ink); }
+    h1, h2, h3 { font-family: "DM Sans", system-ui, sans-serif; font-weight: 400; line-height: 1.15; margin: 0; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .cr-top { background: #fff; border-bottom: 1px solid var(--line); }
+    .cr-top__in { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .cr-top img { width: 150px; height: auto; display: block; }
+    .cr-top__save { color: var(--soft); font-size: 17px; }
+    .cr-bar { height: 4px; background: var(--line); }
+    .cr-bar span { display: block; height: 100%; width: 0; background: var(--gold); transition: width .3s ease; }
+
+    .cr-wrap { max-width: 1240px; margin: 0 auto; padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem) 4rem; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+    @media (max-width: 900px) { .cr-wrap { grid-template-columns: minmax(0, 1fr); } .cr-nav { display: none; } }
+
+    .cr-nav { position: sticky; top: 1.5rem; background: #fff; border: 1px solid var(--line); padding: 1rem 0; }
+    .cr-nav h2 { font-size: 17px; font-weight: 500; color: var(--soft); padding: 0 1.25rem .5rem; }
+    .cr-nav ol { list-style: none; margin: 0; padding: 0; }
+    .cr-nav button { width: 100%; display: flex; justify-content: space-between; gap: .75rem; padding: .7rem 1.25rem; border: 0; border-left: 3px solid transparent; background: none; color: var(--navy); font: inherit; font-size: 17px; text-align: left; cursor: pointer; }
+    .cr-nav button:hover { background: var(--mist); }
+    .cr-nav button[aria-current="true"] { border-left-color: var(--gold); background: var(--mist); font-weight: 500; }
+    .cr-nav .cr-count { color: var(--soft); white-space: nowrap; }
+    .cr-nav .cr-count.is-done { color: var(--green); }
+
+    .cr-card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--navy); padding: clamp(1.5rem, 4vw, 2.75rem); }
+    .cr-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; color: var(--soft); font-size: 17px; }
+    .cr-meta strong { color: var(--gold-ink); font-weight: 500; }
+    .cr-card h1 { margin-top: .75rem; font-weight: 300; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); letter-spacing: -.025em; }
+    .cr-card h2.cr-q { margin-top: .75rem; font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); letter-spacing: -.015em; }
+    .cr-body { margin-top: 1.25rem; }
+    .cr-body p { margin: 0 0 1rem; max-width: 48rem; }
+    .cr-soft { color: var(--soft); }
+    .cr-table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+    .cr-table th, .cr-table td { text-align: left; vertical-align: top; padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
+    .cr-table th { background: var(--mist); color: var(--soft); font-weight: 500; }
+    .cr-table td:nth-child(2) { width: 36%; }
+    @media (max-width: 600px) { .cr-table { table-layout: fixed; } .cr-table th, .cr-table td { padding: .5rem .4rem; overflow-wrap: anywhere; } .cr-table td:nth-child(2) { width: auto; } .cr-table .cr-num { width: 2.25rem; } .cr-card { padding: 1.25rem 1rem; } }
+    .cr-num { width: 3.5rem; color: var(--gold-ink); font-weight: 500; }
+    .cr-facts { list-style: none; padding: 0; margin: 0 0 1rem; border-top: 1px solid var(--line); max-width: 40rem; }
+    .cr-facts li { padding: .5rem 0; border-bottom: 1px solid var(--line); }
+    .cr-facts span { display: inline-block; min-width: 9rem; color: var(--soft); }
+    .cr-mail { border-left: 3px solid var(--gold); background: var(--mist); padding: .9rem 1.25rem .1rem; margin: 0 0 1.25rem; max-width: 46rem; }
+    .cr-mail p { margin: 0 0 .75rem; }
+    .cr-btn { display: inline-block; padding: .35rem .9rem; background: var(--gold-ink); color: #fff; font-weight: 500; }
+    .cr-img { max-width: 100%; height: auto; display: block; }
+
+    .cr-status { margin-top: 1rem; padding: .6rem .9rem; font-weight: 500; display: inline-block; }
+    .cr-status.is-approved { background: #e6f2ee; color: var(--green); }
+    .cr-status.is-changed { background: #fdf3dc; color: var(--gold-ink); }
+
+    .cr-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .75rem 1.4rem; border: 1px solid var(--navy); background: #fff; color: var(--navy); font: inherit; font-weight: 500; cursor: pointer; text-decoration: none; }
+    .btn:hover { background: var(--mist); }
+    .btn--gold { background: var(--gold-ink); border-color: var(--gold-ink); color: #fff; }
+    .btn--gold:hover { background: var(--navy); border-color: var(--navy); }
+    .btn--navy { background: var(--navy); color: #fff; }
+    .btn--navy:hover { background: var(--navy-2); }
+    .btn--link { border-color: transparent; background: none; text-decoration: underline; padding-inline: .5rem; }
+    .btn--link:hover { background: none; color: var(--gold-ink); }
+    .cr-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+
+    .cr-form { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .cr-form h3 { font-size: 1.25rem; margin-bottom: .25rem; }
+    .cr-field { margin-top: 1.1rem; max-width: 48rem; }
+    .cr-field label { display: block; font-weight: 500; margin-bottom: .35rem; }
+    .cr-field input, .cr-field textarea, .cr-field select { width: 100%; padding: .7rem .85rem; border: 1px solid #9aa6b5; background: #fff; color: var(--navy); font: inherit; border-radius: 0; }
+    .cr-field textarea { min-height: 7.5rem; resize: vertical; line-height: 1.5; }
+    .cr-field textarea.is-lg { min-height: 16rem; }
+    .cr-field input:focus, .cr-field textarea:focus, .cr-field select:focus { outline: 3px solid var(--gold); outline-offset: 0; border-color: var(--navy); }
+    .cr-field .cr-was { margin-top: .3rem; color: var(--soft); font-size: 17px; }
+
+    .cr-sum h2 { margin-top: 2rem; font-size: 1.5rem; padding-bottom: .4rem; border-bottom: 2px solid var(--navy); }
+    .cr-sum ul { list-style: none; padding: 0; margin: 0; }
+    .cr-sum li { display: grid; grid-template-columns: 1fr auto auto; gap: .5rem 1rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+    .cr-chip { font-size: 17px; padding: .1rem .6rem; border: 1px solid currentColor; white-space: nowrap; }
+    .cr-chip.is-approved { color: var(--green); }
+    .cr-chip.is-changed { color: var(--gold-ink); }
+    .cr-chip.is-open { color: var(--soft); }
+    .cr-sum .cr-changes { grid-column: 1 / -1; margin: 0 0 .25rem; padding: .5rem .9rem; background: var(--mist); white-space: pre-wrap; font-size: 17px; }
+    .cr-msg { margin-top: 1rem; padding: .9rem 1.1rem; }
+    .cr-msg.is-error { background: #fbeaea; color: var(--red); }
+    .cr-msg.is-ok { background: #e6f2ee; color: var(--green); }
+    .cr-hp { position: absolute; left: -9999px; }
+    @media print { .cr-top__save, .cr-nav, .cr-actions, .cr-foot, .cr-bar { display: none !important; } body { background: #fff; } .cr-card { border: 0; padding: 0; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cr-bar span { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="cr-top">
+    <div class="cr-top__in">
+      <a href="../"><img src="../assets/img/logo.png" alt="Vita Pure IV home" width="150" height="36" /></a>
+      <span class="cr-top__save" id="cr-saved" aria-live="polite">Your answers save on this device as you go</span>
+    </div>
+  </header>
+  <div class="cr-bar" aria-hidden="true"><span id="cr-progress"></span></div>
+  <div class="cr-wrap">
+    <nav class="cr-nav" aria-label="Sections"><h2>Sections</h2><ol id="cr-sections"></ol></nav>
+    <main id="cr-main" class="cr-card" tabindex="-1">
+      <noscript><p>Please turn on JavaScript to use this questionnaire.</p></noscript>
+    </main>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
