@@ -267,6 +267,7 @@
     recommend: recommend,
     summary: summary,
     summaryHtml: summaryHtml,
-    tags: tags
+    tags: tags,
+    NURTURE_TAGS: NURTURE_TAGS // read by the client review page (review.html)
   };
 })();

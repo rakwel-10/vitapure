@@ -91,3 +91,4 @@ jobs:
             .github/**
             CHANGES.md
             GHL-EMAILS.md
+            tools/**
