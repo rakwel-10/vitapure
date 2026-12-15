@@ -70,9 +70,9 @@ This replies to the lead's own request, so it goes to everyone, whether or not t
 ### How it's set up in GHL (decided; the client can still change it)
 - **One series per lead:** only the group of the **first concern they picked**, their top priority. The website sends it as `nurture_tag`, e.g. `tf-pigment`. Every concern tag is still added to the contact, so you can segment later.
 - **Who gets it:** every Treatment Finder lead. The form's fine print says Vita Pure may email them "about your consultation and the treatments you picked", and every email has an unsubscribe link. The newsletter checkbox is kept for the general newsletter.
-- **Where it lives:** in the same workflow, "WellnessRVA - Treatment Finder Leads", after the plan email. An If/Else step on `nurture_tag` gives 12 branches. Each branch runs Wait 2 days → Email 1 → Wait 4 days → Email 2 → Wait 6 days → Email 3.
+- **Where it lives:** in the same workflow, "WellnessRVA - Treatment Finder Leads". The website sends the lead's 3 follow-ups (`tf_followup_1_subject`, `tf_followup_1_text`, … built from this file by tools/build-emails.js into js/tf-emails.js). GHL saves them on the contact and sends them: Wait 2 days → Follow-up 1 → Wait 4 days → Follow-up 2 → Wait 6 days → Follow-up 3. To change wording, edit this file and run `node tools/build-emails.js`.
 - **Stop rule:** the team adds the tag **tf-booked** when the person books, and a workflow Goal ends the series. Bookings happen in Boulevard, which GHL can't see.
-- Step-by-step setup: GHL-SETUP.md. Ready-to-paste email HTML: the emails/ folder.
+- Step-by-step setup: GHL-SETUP.md. Email templates to paste: emails/00-plan.html and emails/followup-1/2/3.html.
 
 Each email is short on purpose: one idea and one button. Every treatment named is one that Vita Pure's own service page says treats that concern.
 

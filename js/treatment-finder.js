@@ -749,7 +749,7 @@
   }
 
   function buildPayload(form) {
-    return {
+    var p = {
       first_name: form.elements.first_name.value.trim(),
       last_name: form.elements.last_name.value.trim(),
       email: form.elements.email.value.trim(),
@@ -767,11 +767,20 @@
       tags: window.VP_RECOMMEND ? window.VP_RECOMMEND.tags(selections(), data().label).join(",") : "tf-lead",
       // GoHighLevel: which follow-up email series to send (first concern picked), e.g. "tf-pigment"
       nurture_tag: window.VP_RECOMMEND ? window.VP_RECOMMEND.nurtureTag(selections()) : "",
+      // GoHighLevel: that series' 3 emails (subject + HTML body), saved to contact fields and
+      // sent at day 2, 6 and 12. Content: js/tf-emails.js, built from GHL-EMAILS.md.
       selections_raw: selections(),
       source: "Website Treatment Finder",
       page_url: location.href,
       submitted_at: new Date().toISOString()
     };
+    var series = (window.VP_EMAILS && window.VP_EMAILS[p.nurture_tag]) || [];
+    [1, 2, 3].forEach(function (n) {
+      var e = series[n - 1] || {};
+      p["tf_followup_" + n + "_subject"] = e.subject || "";
+      p["tf_followup_" + n + "_text"] = e.html || "";
+    });
+    return p;
   }
 
   /* POST to GoHighLevel. Tries JSON first; if the browser blocks it (CORS), resends as
