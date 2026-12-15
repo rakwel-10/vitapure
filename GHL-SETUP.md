@@ -102,8 +102,8 @@ It also adds a secret value, `tf_key`, to every lead. Two settings switch this o
    - `TF_PROXY_KEY`: the key Claude gave you in chat (never put it in a file in this repo)
    - `TF_GHL_WEBHOOK_URL`: the Inbound Webhook URL from the workflow trigger
    Then tell Claude to redeploy (or re-run the latest "Deploy to GoDaddy" run).
-2. **GHL** › workflow › Inbound webhook trigger › **Add filter**: `tf_key` **is** the same key. Save and publish.
+2. **GHL** › workflow: right under the Inbound webhook trigger, an **If/Else** step named "Check website key": **Match** = Inbound Webhook Trigger › `tf_key` **is** the same key → all the existing steps. **None** → END. (This GHL account has no filter option on the webhook trigger, so the If/Else does the job.) Done 2026-12-15.
 
-From then on, anything sent straight to the webhook address, without the key, is ignored by the workflow.
+From then on, anything sent straight to the webhook address without the key goes down the None branch and ends: no contact, no emails. (Each such request still counts as one premium-trigger run.)
 
 If the webhook address ever leaks or spam gets through: in GHL create a new Inbound Webhook trigger (new URL), update the `TF_GHL_WEBHOOK_URL` secret, redeploy, and pick a new mapping reference.
