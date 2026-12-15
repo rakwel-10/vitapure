@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your treatment plan | Vita Pure IV</title>
+  <!-- [REVAMP:ADDED] Treatment Finder results page ("Made for [name]"). Replaces thank-you.html.
+       The Treatment Finder (js/treatment-finder.js) saves the visitor's first name and picks in
+       this browser, sends the lead to GoHighLevel, then opens this page (RESULTS_URL).
+       Everything below <main> is rendered by js/results.js from js/tf-recommendations.js.
+       In WordPress this becomes a normal page with these three files enqueued; keep it noindex.
+       Preview with sample picks: results.html?demo -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..400&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/results.css" />
+</head>
+<body class="rs-page">
+  <a class="rs-skip" href="#main">Skip to your results</a>
+
+  <header class="rs-header">
+    <div class="container rs-header__inner">
+      <a class="rs-header__logo" href="index.html"><img src="assets/img/logo.png" alt="Vita Pure IV home" width="180" height="46" /></a>
+      <div class="rs-header__actions">
+        <a class="rs-header__phone" href="tel:+18044101413">Call or text 804-410-1413</a>
+        <a class="btn btn--gold" href="https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations">Book now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="rs" aria-live="polite">
+    <noscript><p class="container rs-noscript">Turn on JavaScript to see your treatment plan, or call us at 804-410-1413.</p></noscript>
+  </main>
+
+  <footer class="rs-footer">
+    <div class="container rs-footer__inner">
+      <p><strong>Vita Pure IV</strong> · 7110 Forest Ave, Suite 100, Richmond, VA 23226 · <a href="tel:+18044101413">804-410-1413</a></p>
+      <p class="rs-footer__note">These suggestions are based on the concerns you picked and are not a diagnosis. Your provider will confirm the right plan for you at your consultation. Results vary.</p>
+    </div>
+  </footer>
+
+  <script src="js/tf-recommendations.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

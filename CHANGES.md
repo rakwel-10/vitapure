@@ -7,7 +7,8 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 - `css/styles.css`: all styles.
 - `js/main.js`: vanilla JS, one function per behavior.
 - `js/treatment-finder.js` + `css/treatment-finder.css`: the Treatment Finder (index.html only).
-- `thank-you.html`: mockup of the page the Treatment Finder redirects to.
+- `results.html` + `js/results.js` + `css/results.css`: the personal results page ("Made for [name]") the Treatment Finder opens after the form. It replaces the old thank-you page. Preview it with sample picks at `results.html?demo`.
+- `js/tf-recommendations.js`: which treatments match each concern and body area, and which GoHighLevel tags each concern adds. Loaded by both the Treatment Finder and the results page.
 - `assets/img/`: client photos copied from vitapureinfusions.com. Each `<img>` has a `source:` comment with its original upload URL.
 
 ## Page order (top to bottom)
@@ -29,7 +30,7 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 
 ## Treatment Finder (index.html, "What you're looking to improve")
 
-**Files:** `js/treatment-finder.js`, `css/treatment-finder.css`, the `#treatment-finder` mount in index.html, and `thank-you.html`. Port the mount into the section, enqueue the CSS and JS (the JS is `defer`), and make the thank-you mockup a normal WordPress page.
+**Files:** `js/treatment-finder.js`, `css/treatment-finder.css`, `js/tf-recommendations.js` (load it before `treatment-finder.js`), the `#treatment-finder` mount in index.html, and the results page. Port the mount into the section, enqueue the CSS and JS (the JS is `defer`), and make `results.html` a normal WordPress page (noindex) with `tf-recommendations.js`, `results.js` and `results.css`. Then set `RESULTS_URL` in `TF_CONFIG` to its address.
 
 **Flow.** Every step happens inside the section, so the page never reloads and its height doesn't jump.
 1. **Intro:** the figure is blurred behind "Click to get started!", and the panel shows a welcome with 3 steps.
@@ -47,20 +48,30 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
    - Fields: first name, last name, email, and phone (auto-formats to (804) 555-1234).
    - An unticked newsletter checkbox.
    - A **separate, unticked SMS consent checkbox**.
-   - "Get My Results" shows a spinner, sends the webhook, then redirects to the thank-you page.
+   - "Get My Results" saves the first name and picks in the browser (`localStorage`, no contact details), sends the webhook, then opens the results page. If GoHighLevel is slow, the page opens anyway after 8 seconds.
+6. **Results page** (`results.html`):
+   - "Made for [first name]", the areas picked, Book a consultation, Print a copy, Start over.
+   - One row per concern, head to toe, with Overall Wellness last. Each row lists its areas and the matching treatment cards (Wellness / Face / Body label, name, short description, Learn more). Arrows appear when the cards don't all fit.
+   - Learn more opens a side panel: the description, "Recommended for your concern", the process (length, downtime, sessions, only where the service page states them), what else it helps with, Book now and a link to the full service page.
+   - Visitors who open the page without finishing the finder see a "Start the Treatment Finder" message. Results are kept for 90 days in that browser.
+   - Print hides the buttons and shows every card.
 
 **Settings** are at the top of `js/treatment-finder.js`, in `TF_CONFIG`. Colors and sizes are CSS variables at the top of `css/treatment-finder.css`, and they map to the site tokens.
 
 **GoHighLevel setup**
 - [ ] **Webhook URL:** create a workflow with an *Inbound Webhook* trigger and paste its URL into `GHL_WEBHOOK_URL`. Until then, submitting logs the payload to the browser console and still redirects.
-- [ ] **Thank-you page:** set `THANK_YOU_REDIRECT_URL` to the live thank-you page.
+- [ ] **Results page:** set `RESULTS_URL` to the live results page.
 - [ ] **Fields sent:**
   - `first_name`, `last_name`, `email`, `phone`
   - `newsletter_opt_in`, `sms_opt_in`
   - `model_selected`, `total_concerns`
-  - `concerns_summary`, `selections_raw`
+  - `areas`, `concerns_summary`, `recommendations_summary`, `selections_raw`
+  - `tags`: comma-separated, for example `tf-lead,tf-female,tf-face,tf-pigment`
   - `submitted_at`, `source`, `page_url`
-- [ ] **Map the fields:** in the workflow, map `concerns_summary` to one **Multi-line text** custom field. It is pre-formatted, grouped by area, for the team and for email merges.
+- [ ] **Map the fields** (custom contact fields): `concerns_summary` → Treatment Finder Concerns (multi-line), `recommendations_summary` → Treatment Finder Recommendations (multi-line), `areas` → Treatment Finder Areas, `model_selected` → Treatment Finder Model.
+- [ ] **Tags:** an *Add Contact Tag* step uses the `tags` field. Every lead gets `tf-lead`, `tf-female` or `tf-male`, and `tf-wellness` / `tf-face` / `tf-body` for the areas picked. Each concern adds one of 12 nurture tags: `tf-aging`, `tf-pigment`, `tf-redness-veins`, `tf-acne-texture`, `tf-contouring`, `tf-cellulite`, `tf-weight-loss`, `tf-hair-removal`, `tf-lashes-brows-lips`, `tf-pelvic`, `tf-hormones`, `tf-wellness-iv` (the mapping is `NURTURE_TAGS` in `js/tf-recommendations.js`). Nurture emails only go to leads who ticked the newsletter box, and texts only to the SMS box.
+- [ ] **Treatment matches need the client's sign-off.** `TREATMENTS` in `js/tf-recommendations.js` lists, for each of the 19 services, the concerns it treats and the body areas it treats, taken from Vita Pure's own service pages on 2026-12-15. A treatment is shown for a concern only when both match. Every concern on every area has at least one treatment.
+- [ ] **Medical Weight Loss link:** the live `/wellness-services/weight-loss/` page now redirects to the homepage, so the menus and results page link to `/semaglutide-in-richmond-virginia/` instead. Ask the client which page should be the main weight-loss page.
 - [ ] **Test submission:** send one real test. The script tries JSON first and falls back to a form-encoded no-cors POST if the browser blocks it (CORS).
 - [ ] **Confirm the four laser services are launched:** BBL HEROic, MOXI, HALO TRIBRID and ClearV have live pages but are not in the live menu. They were added to the Face menu and tile (ClearV is also under Body) on both versions. They also support the Chest area and the freckles, redness, vein, red-spot, dull and crepey skin concerns in the Treatment Finder.
 - [ ] **MOXI photo:** it comes from the Vita Pure media library but looks AI-edited, and the patient has no visible eye protection. Ask the client to approve it or send a real one.

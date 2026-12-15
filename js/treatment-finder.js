@@ -4,10 +4,13 @@
 
    Flow (all inside the section, no page loads until the final redirect):
      intro -> body explorer (front / back / face close-up) -> concern picker
-     -> selections summary -> contact form -> POST to GoHighLevel -> redirect.
+     -> selections summary -> contact form -> POST to GoHighLevel -> results page.
+     [REVAMP:CHANGED] The results page (results.html, "Made for [name]") replaces the
+     thank-you page. Treatment matches and GoHighLevel tags come from js/tf-recommendations.js,
+     which must load before this file.
 
    WHERE TO EDIT
-     1. TF_CONFIG          brand name, avatar, GoHighLevel webhook, thank-you URL
+     1. TF_CONFIG          brand name, avatar, GoHighLevel webhook, results page URL
      2. CONSULTATION_DATA  body regions, concern lists, hotspot positions
      3. css/treatment-finder.css  brand colors and fonts (top of file)
    ========================================================================== */
@@ -25,8 +28,8 @@
     // While this is not a real URL, the form logs its payload to the browser console and
     // still redirects, so the whole flow can be tested.
     GHL_WEBHOOK_URL: "PASTE_GHL_INBOUND_WEBHOOK_URL_HERE",
-    // Where visitors go after submitting. thank-you.html is a mockup page in this repo.
-    THANK_YOU_REDIRECT_URL: "thank-you.html",
+    // Where visitors go after submitting: their personal recommendations page.
+    RESULTS_URL: "results.html",
     PRIVACY_URL: "https://www.vitapureinfusions.com/privacy-policy/",
     REQUEST_TIMEOUT_MS: 8000, // stop waiting for GoHighLevel after this and redirect anyway
     MIN_FILL_MS: 2500 // submissions faster than this after the form appears are treated as bots
@@ -628,7 +631,7 @@
       '<div class="tf-form-wrap">' +
       '<button type="button" class="tf-link tf-form__back">' + ICON.back + "<span>Back to your selections</span></button>" +
       '<h3 class="tf-form__title" tabindex="-1">Almost done! <span aria-hidden="true">🙌</span></h3>' +
-      '<p class="tf-form__sub">Tell us how to reach you. Our team will follow up with treatment suggestions for the concerns you picked.</p>' +
+      '<p class="tf-form__sub">Tell us how to reach you. You’ll see your personal treatment plan on the next page, and our team will follow up.</p>' +
       '<p class="tf-form__privacy">Your details go privately to the ' + BRAND + " team.</p>" +
       '<form class="tf-form" novalidate>' +
       field("first_name", "First Name", "text", "First Name", "given-name") +
@@ -725,6 +728,26 @@
     return lines.join("\n");
   }
 
+  function selections() {
+    return state.order.filter(function (id) { return state.sel[id] && state.sel[id].length; }).map(function (id) {
+      return { region_id: id, region: region(id).label, concerns: state.sel[id].slice() };
+    });
+  }
+
+  /* Saved in this browser so results.html can show the visitor's recommendations,
+     also after a refresh. Holds the first name and picks only; no contact details. */
+  function saveForResults(form) {
+    try {
+      localStorage.setItem((window.VP_RECOMMEND || {}).STORAGE_KEY || "vitapure-treatment-finder", JSON.stringify({
+        v: 1,
+        first_name: form.elements.first_name.value.trim(),
+        model: data().label,
+        selections: selections(),
+        saved_at: Date.now()
+      }));
+    } catch (err) { /* private mode or storage full: results.html shows its "start the finder" message */ }
+  }
+
   function buildPayload(form) {
     return {
       first_name: form.elements.first_name.value.trim(),
@@ -735,10 +758,12 @@
       sms_opt_in: form.elements.sms_opt_in.checked,
       model_selected: data().label,
       total_concerns: total(),
+      areas: selections().map(function (s) { return s.region; }).join(", "),
       concerns_summary: compileSummary(),
-      selections_raw: state.order.filter(function (id) { return state.sel[id] && state.sel[id].length; }).map(function (id) {
-        return { region_id: id, region: region(id).label, concerns: state.sel[id].slice() };
-      }),
+      recommendations_summary: window.VP_RECOMMEND ? window.VP_RECOMMEND.summary(selections()) : "",
+      // GoHighLevel: "Add Contact Tag" step uses this comma-separated list (nurture emails)
+      tags: window.VP_RECOMMEND ? window.VP_RECOMMEND.tags(selections(), data().label).join(",") : "tf-lead",
+      selections_raw: selections(),
       source: "Website Treatment Finder",
       page_url: location.href,
       submitted_at: new Date().toISOString()
@@ -783,8 +808,9 @@
     btn.classList.add("is-loading");
     btn.querySelector(".tf-submit__label").textContent = "Sending…";
 
+    saveForResults(form);
     (isBot ? wait(600) : send(buildPayload(form))).then(function () {
-      window.location.href = TF_CONFIG.THANK_YOU_REDIRECT_URL;
+      window.location.href = TF_CONFIG.RESULTS_URL;
     });
   }
 

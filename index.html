@@ -69,7 +69,7 @@
               <li><a href="https://www.vitapureinfusions.com/wellness-services/iv-therapy/">IV Therapy</a></li>
               <li><a href="https://www.vitapureinfusions.com/wellness-services/vitamin-shots/">Vitamin Shots</a></li>
               <!-- [REVAMP:ADDED] Weight Loss was only a homepage card before; now it sits under Wellness. -->
-              <li><a href="https://www.vitapureinfusions.com/wellness-services/weight-loss/">Medical Weight Loss</a></li>
+              <li><a href="https://www.vitapureinfusions.com/semaglutide-in-richmond-virginia/">Medical Weight Loss</a></li>
               <li><a href="https://www.vitapureinfusions.com/bioidentical-hormone-replacement-therapy-in-richmond-va/">Hormone Replacement Therapy</a></li>
               <li><a href="https://www.vitapureinfusions.com/wellness-services/mobile-iv-therapy/">Mobile IV Events</a></li>
             </ul>
@@ -166,10 +166,11 @@
         <!-- [REVAMP:CHANGED] TREATMENT FINDER (virtual consultation), index.html only.
              Replaces the body map, which replaced the photo + concern list (index2.html keeps that list).
              Everything is rendered by js/treatment-finder.js into the div below; styles are in
-             css/treatment-finder.css. Settings (brand name, GoHighLevel webhook, thank-you URL),
+             css/treatment-finder.css. Settings (brand name, GoHighLevel webhook, results page URL),
              body regions, concern lists and pin positions are all at the top of the script.
              Steps: intro > body explorer (front / back / face) > concern picker > your selections
-             > contact form > POST to GoHighLevel > redirect to the thank-you page. -->
+             > contact form > POST to GoHighLevel > results.html ("Made for [name]").
+             Treatment matches and GoHighLevel tags: js/tf-recommendations.js. -->
         <div id="treatment-finder" class="tf">
           <noscript>
             <p class="tf-noscript">The virtual consultation needs JavaScript. You can still
@@ -208,7 +209,7 @@
             <ul class="tile__list">
               <li><a href="https://www.vitapureinfusions.com/wellness-services/iv-therapy/">IV Therapy</a></li>
               <li><a href="https://www.vitapureinfusions.com/wellness-services/vitamin-shots/">Vitamin Shots</a></li>
-              <li><a href="https://www.vitapureinfusions.com/wellness-services/weight-loss/">Medical Weight Loss</a></li>
+              <li><a href="https://www.vitapureinfusions.com/semaglutide-in-richmond-virginia/">Medical Weight Loss</a></li>
               <li><a href="https://www.vitapureinfusions.com/bioidentical-hormone-replacement-therapy-in-richmond-va/">Hormone Replacement Therapy</a></li>
               <li><a href="https://www.vitapureinfusions.com/wellness-services/mobile-iv-therapy/">Mobile IV Events</a></li>
             </ul>
@@ -574,6 +575,7 @@
     </div>
   </footer>
 
+  <script src="js/tf-recommendations.js" defer></script> <!-- [REVAMP:ADDED] Treatment Finder: treatment matches + tags -->
   <script src="js/treatment-finder.js" defer></script> <!-- [REVAMP:ADDED] Treatment Finder -->
   <script src="js/main.js" defer></script>
 </body>
