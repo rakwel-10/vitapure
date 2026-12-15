@@ -88,3 +88,22 @@ Tell the front desk: if a Treatment Finder lead books **by phone**, add the tag 
 ---
 
 *The longer version (12 branches, 36 separate emails) is no longer needed. The individual files in emails/ (A1…L3) stay as previews for the client's review.*
+
+## Security: only accept leads from the website
+The form no longer posts to GoHighLevel directly. It posts to the site's own script (api/lead.php), which:
+- blocks bots
+- limits each visitor to 5 submissions an hour
+- checks the fields
+- adds the follow-up emails on the server
+
+It also adds a secret value, `tf_key`, to every lead. Two settings switch this on:
+
+1. **GitHub** (repo › Settings › Secrets and variables › Actions › New repository secret):
+   - `TF_PROXY_KEY`: the key Claude gave you in chat (never put it in a file in this repo)
+   - `TF_GHL_WEBHOOK_URL`: the Inbound Webhook URL from the workflow trigger
+   Then tell Claude to redeploy (or re-run the latest "Deploy to GoDaddy" run).
+2. **GHL** › workflow › Inbound webhook trigger › **Add filter**: `tf_key` **is** the same key. Save and publish.
+
+From then on, anything sent straight to the webhook address, without the key, is ignored by the workflow.
+
+If the webhook address ever leaks or spam gets through: in GHL create a new Inbound Webhook trigger (new URL), update the `TF_GHL_WEBHOOK_URL` secret, redeploy, and pick a new mapping reference.

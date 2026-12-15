@@ -24,15 +24,16 @@
     BRAND_NAME: "Vita Pure IV",
     // Shown in a circle on the welcome screen. A square photo of the provider works best.
     PROVIDER_AVATAR_URL: "assets/img/logo.png",
-    // GoHighLevel: Automation > Workflows > Trigger "Inbound Webhook" > copy the URL here.
-    // While this is not a real URL, the form logs its payload to the browser console and
-    // still redirects, so the whole flow can be tested.
-    GHL_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/O5q1oqcq6GFHJAfS9xVp/webhook-trigger/FjVBCngaLJ9YLFWNfzS2",
+    // [REVAMP:CHANGED] The form posts to our own server script, which checks it (bots, rate
+    // limit, valid fields) and forwards it to the GoHighLevel webhook. The webhook address is
+    // kept on the server (api/config.php from GitHub secrets), not in this public file.
+    // Opened from disk (file://) there's no server: the payload is logged and the flow continues.
+    LEAD_ENDPOINT: "api/lead.php",
     // Where visitors go after submitting: their personal recommendations page.
     RESULTS_URL: "results.html",
     PRIVACY_URL: "https://www.vitapureinfusions.com/privacy-policy/",
     REQUEST_TIMEOUT_MS: 8000, // stop waiting for GoHighLevel after this and redirect anyway
-    MIN_FILL_MS: 2500 // submissions faster than this after the form appears are treated as bots
+    MIN_FILL_MS: 3000 // submissions faster than this after the form appears are treated as bots (the server checks too)
   };
 
   /* ------------------------------------------------------------------
@@ -767,43 +768,32 @@
       tags: window.VP_RECOMMEND ? window.VP_RECOMMEND.tags(selections(), data().label).join(",") : "tf-lead",
       // GoHighLevel: which follow-up email series to send (first concern picked), e.g. "tf-pigment"
       nurture_tag: window.VP_RECOMMEND ? window.VP_RECOMMEND.nurtureTag(selections()) : "",
-      // GoHighLevel: that series' 3 emails (subject + HTML body), saved to contact fields and
-      // sent at day 2, 6 and 12. Content: js/tf-emails.js, built from GHL-EMAILS.md.
+      // The server (api/lead.php) adds that series' 3 emails (tf_followup_N_subject / _text)
+      // from api/tf-emails.json, so email content can't be sent in from the browser.
       selections_raw: selections(),
       source: "Website Treatment Finder",
       page_url: location.href,
       submitted_at: new Date().toISOString()
     };
-    var series = (window.VP_EMAILS && window.VP_EMAILS[p.nurture_tag]) || [];
-    [1, 2, 3].forEach(function (n) {
-      var e = series[n - 1] || {};
-      p["tf_followup_" + n + "_subject"] = e.subject || "";
-      p["tf_followup_" + n + "_text"] = e.html || "";
-    });
+    // Bot checks, verified again on the server
+    p.fill_ms = Date.now() - state.formShownAt;
+    p.company = form.elements.company.value;
     return p;
   }
 
-  /* POST to GoHighLevel. Tries JSON first; if the browser blocks it (CORS), resends as
-     form data in no-cors mode, which GoHighLevel also accepts. Never blocks the redirect
-     for longer than REQUEST_TIMEOUT_MS. */
+  /* POST to our server script (api/lead.php), which forwards to GoHighLevel. Never blocks
+     the redirect for longer than REQUEST_TIMEOUT_MS. */
   function send(payload) {
-    var url = TF_CONFIG.GHL_WEBHOOK_URL;
-    if (!/^https:\/\//i.test(url)) {
-      if (window.console) console.info("[Treatment Finder] GHL_WEBHOOK_URL is not set. Payload that would be sent:", payload);
+    if (location.protocol === "file:") {
+      if (window.console) console.info("[Treatment Finder] Opened from disk, nothing sent. Payload:", payload);
       return wait(600);
     }
-    var attempt = fetch(url, {
+    var attempt = fetch(TF_CONFIG.LEAD_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
+      credentials: "same-origin",
       keepalive: true
-    }).catch(function () {
-      var body = new URLSearchParams();
-      Object.keys(payload).forEach(function (k) {
-        var v = payload[k];
-        body.append(k, typeof v === "object" ? JSON.stringify(v) : String(v));
-      });
-      return fetch(url, { method: "POST", mode: "no-cors", body: body, keepalive: true });
     });
     var timeout = new Promise(function (r) { setTimeout(r, TF_CONFIG.REQUEST_TIMEOUT_MS); });
     return Promise.race([attempt, timeout]).catch(function () {});

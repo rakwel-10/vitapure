@@ -2,3 +2,5 @@
 Vitapure Adjustments.pdf
 # Full-size hero original (3 MB); the site uses the hero-women-* versions
 assets/img/vitapure-treatment finder.jpg
+api/config.php
+api/_data/*.json

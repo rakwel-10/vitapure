@@ -128,3 +128,10 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 - [ ] Treatments are still booked in Boulevard (homepage "Book Now" buttons unchanged). Client to approve the switch for consultations.
 - [ ] Before launch: rename the calendar in GHL (patients currently see "Vita Pure's Personal Calendar"), or swap in a dedicated consultation calendar: change the iframe src in book.html and `BOOK_URL`, then run `node tools/build-emails.js`.
 - [ ] GHL workflow goal: appointment booked in that calendar ends the follow-up emails (see GHL-SETUP.md step 5).
+
+## Security (wellnessrva.com) and favicon
+- [ ] **Favicon** [REVAMP:ADDED]: gold V on brand navy. `favicon.ico`, `assets/favicon/*`, `site.webmanifest`, link tags in each page's head. In WordPress: Appearance › Customize › Site Identity › Site Icon (upload `assets/favicon/icon-512.png`).
+- [ ] **404.html** [REVAMP:ADDED]: page-not-found page.
+- [ ] **api/lead.php** [REVAMP:ADDED]: the Treatment Finder posts here, not to GoHighLevel directly. It checks origin, blocks bots (honeypot + 3-second minimum), rate-limits (5/hour, 10/day per visitor), validates and strips HTML, adds the follow-up emails from `api/tf-emails.json` (built by tools/build-emails.js), adds the shared secret `tf_key`, and forwards to the GHL webhook. The webhook URL and key come from GitHub secrets `TF_GHL_WEBHOOK_URL` and `TF_PROXY_KEY`, written to `api/config.php` at deploy (never in git). WordPress: keep this file (any PHP host) and confirm the domain is in `$ALLOWED`.
+- [ ] **.htaccess**: https only, security headers (HSTS, CSP, nosniff, frame and referrer policies), no folder listings, blocks SEO/AI scrapers and attack tools, answers "not found" to WordPress/admin probes and hidden or config files, allows POST only to api/lead.php. In WordPress, use the host's or a security plugin's equivalents; the CSP must also allow the WordPress theme's own sources.
+- [ ] Recommended: make the GitHub repository **private** (it holds client notes and email drafts), and turn on two-factor sign-in for GitHub, cPanel and GoHighLevel.
