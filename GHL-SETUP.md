@@ -11,7 +11,7 @@ Inbound webhook (from wellnessrva.com)
 → Wait 2 days → Email: Follow-up 1   (emails/followup-1.html)
 → Wait 4 days → Email: Follow-up 2   (emails/followup-2.html)
 → Wait 6 days → Email: Follow-up 3   (emails/followup-3.html)
-Goal: consultation booked in the calendar, or tag "tf-booked" added → workflow ends (no more follow-ups)
+Goal: tag "tf-booked" added → workflow ends (online bookings get the tag from a small "Consultation booked" workflow; phone bookings are tagged by the front desk)
 ```
 
 ## Step 1: create the 6 fields and the tag (5 minutes, by hand)
@@ -77,11 +77,13 @@ If GHL marks a `{{ }}` value in the pasted code as an error, delete it and inser
 6. Delete the test contacts. Their names start with "Test Lead".
 
 ## Step 5: stop the emails when someone books (calendar)
-Consultations are booked in the GoHighLevel calendar (book.html on the site, and the Book buttons in the emails). Add a second goal so booking stops the follow-ups automatically:
+GHL allows only **one goal per workflow**, so the main workflow keeps a single goal: tag **tf-booked** added → end. Online bookings add that tag automatically through a second, tiny workflow:
 
-> In the workflow "WellnessRVA - Treatment Finder Leads", add a goal event: when the contact books an appointment in the calendar "Vita Pure's Personal Calendar" (appointment status booked or confirmed), end the workflow. Keep the existing goal for the tag "tf-booked". Do not change any other steps.
+> Create a workflow named "WellnessRVA - Consultation booked". Trigger: Customer Booked Appointment, filtered to the calendar "Vita Pure's Personal Calendar". Action: Add contact tag "tf-booked". Nothing else.
 
-Tell the front desk: if a Treatment Finder lead books **by phone**, add the tag **tf-booked** to their contact. Online bookings stop the emails on their own.
+Check that the trigger shows the right calendar and the tag is picked from the list (not typed), then publish. Keep the tf-booked goal as the **last step** of the main workflow, after Follow-up 3.
+
+Tell the front desk: if a Treatment Finder lead books **by phone**, add the tag **tf-booked** to their contact. Online bookings are tagged automatically.
 
 ---
 
