@@ -13,7 +13,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "Your provider will build the plan with you",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Every face ages differently, so there’s no one-size plan. At your consultation, a Vita Pure medical provider looks at your skin, listens to what bothers you most, and recommends the treatments and order that make sense for you. You’ll leave with a clear plan, and no pressure.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Every face ages differently, so there’s no one-size plan. At your consultation, a Vita Pure medical provider looks at your skin, listens to what bothers you most, and recommends the treatments and order that make sense for you. You’ll leave with a clear plan, and no pressure.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-pigment": [
@@ -27,7 +27,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "Let's find the right fit for your skin",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your skin type and the kind of pigment decide which treatment works best. A Vita Pure provider will look at your skin in person and recommend the right option, or a combination.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your skin type and the kind of pigment decide which treatment works best. A Vita Pure provider will look at your skin in person and recommend the right option, or a combination.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-redness-veins": [
@@ -41,7 +41,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "A quick look is all it takes",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your provider will look at the redness or veins in person and tell you which treatment fits and how many visits to expect.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your provider will look at the redness or veins in person and tell you which treatment fits and how many visits to expect.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-acne-texture": [
@@ -55,7 +55,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "Your skin, your plan",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Acne-prone skin needs a plan that won’t cause flare-ups. A Vita Pure provider will look at your skin and build the right mix of treatments with you.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Acne-prone skin needs a plan that won’t cause flare-ups. A Vita Pure provider will look at your skin and build the right mix of treatments with you.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-contouring": [
@@ -69,7 +69,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "Let's map out your areas",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your provider will look at each area with you and suggest the treatment, or combination, that gets you closest to your goal.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your provider will look at each area with you and suggest the treatment, or combination, that gets you closest to your goal.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-cellulite": [
@@ -83,7 +83,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "A plan for your areas",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your provider will recommend the right treatment, or combination, for your areas, and how many sessions to expect.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your provider will recommend the right treatment, or combination, for your areas, and how many sessions to expect.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-weight-loss": [
@@ -97,7 +97,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "Is it right for you?",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Weight loss medication isn’t for everyone. Your provider will review your health history and goals with you at a consultation and give you an honest answer.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Weight loss medication isn’t for everyone. Your provider will review your health history and goals with you at a consultation and give you an honest answer.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-hair-removal": [
@@ -111,13 +111,13 @@ window.VP_EMAILS = {
   },
   {
    "subject": "Let's plan your sessions",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your provider will check your skin and hair type and lay out how many sessions you’ll need.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your provider will check your skin and hair type and lay out how many sessions you’ll need.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-lashes-brows-lips": [
   {
    "subject": "Wake up with lashes and brows done",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">A lash lift and tint gives fuller, curled lashes that last 6 to 8 weeks, with no extensions to look after. Brow shaping, tinting and waxing frame the face.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book lashes and brows</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">A lash lift and tint gives fuller, curled lashes that last 6 to 8 weeks, with no extensions to look after. Brow shaping, tinting and waxing frame the face.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book lashes and brows</a></td></tr></table>"
   },
   {
    "subject": "Fuller, natural-looking lips",
@@ -125,7 +125,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "A small change, a big difference",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Not sure where to start? Your provider will talk through what you’d like to change and suggest the simplest way to get there.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Not sure where to start? Your provider will talk through what you’d like to change and suggest the simplest way to get there.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-pelvic": [
@@ -139,7 +139,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "A private conversation",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">We know this can be hard to bring up. Your consultation is private, and your provider will answer your questions plainly.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">We know this can be hard to bring up. Your consultation is private, and your provider will answer your questions plainly.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-hormones": [
@@ -153,7 +153,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "It starts with your labs",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your plan starts with a consultation and lab work, so your treatment is based on your numbers, not guesswork.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Your plan starts with a consultation and lab work, so your treatment is based on your numbers, not guesswork.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book a consultation</a></td></tr></table>"
   }
  ],
  "tf-wellness-iv": [
@@ -167,7 +167,7 @@ window.VP_EMAILS = {
   },
   {
    "subject": "Find the right drip for you",
-   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Not sure which drip fits? Your provider will ask about your energy, sleep and goals and recommend one, or build a plan.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book now</a></td></tr></table>"
+   "html": "<p style=\"margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#122947;\">Not sure which drip fits? Your provider will ask about your energy, sleep and goals and recommend one, or build a plan.</p><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:8px 0 16px;\"><tr><td style=\"background:#8a6a14;\"><a href=\"https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt\" target=\"_blank\" style=\"display:inline-block;padding:15px 28px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none;\">Book now</a></td></tr></table>"
   }
  ]
 };

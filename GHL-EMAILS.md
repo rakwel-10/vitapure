@@ -12,8 +12,8 @@ Every email below:
 - comes from **Vita Pure IV** and replies to the clinic inbox
 - ends with the clinic footer: Vita Pure IV · 7110 Forest Ave, Suite 100, Richmond, VA 23226 · 804-410-1413, plus GHL's unsubscribe link
 
-Booking link (Boulevard), used by every **Book** button:
-`https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations`
+Booking link (GoHighLevel consultation calendar), used by every **Book** button:
+`https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt`
 
 ---
 

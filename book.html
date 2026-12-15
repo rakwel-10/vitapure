@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book a consultation | Vita Pure IV</title>
+  <!-- [REVAMP:ADDED] Consultation booking page. The GoHighLevel calendar is embedded here
+       (consultations only; treatments are still booked in Boulevard). Every "Book a consultation"
+       button on the results page links here. When someone books, GHL creates the appointment
+       and the Treatment Finder follow-up emails stop (workflow goal: appointment booked).
+       To change calendars, swap the iframe src below and BOOK_URL in js/tf-recommendations.js.
+       In WordPress: a normal page with this iframe + script in a Custom HTML block. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..400&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/results.css" />
+  <style>
+    .bk-intro { background: var(--mist); border-bottom: 1px solid var(--line); text-align: center; }
+    .bk-intro__inner { max-width: 46rem; margin-inline: auto; padding-block: clamp(2rem, 4vw, 3rem); }
+    .bk-intro h1 { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.25rem, 1.4rem + 2.4vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em; }
+    .bk-intro p { margin-top: 1rem; color: var(--text-soft); font-size: var(--step-1); line-height: 1.5; }
+    .bk-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; margin-top: 1.25rem; color: var(--navy); font-size: var(--step-ui); }
+    .bk-points li { display: flex; align-items: center; gap: 0.5rem; }
+    .bk-points svg { width: 22px; height: 22px; color: var(--gold-ink); flex: none; }
+    .bk-cal { padding-block: 0.5rem clamp(3rem, 6vw, 5rem); } /* the calendar has its own top spacing */
+    .bk-cal iframe { display: block; width: 100%; min-height: 760px; border: 0; overflow: hidden; }
+    .bk-help { margin-top: 1.5rem; text-align: center; color: var(--text-soft); }
+  </style>
+</head>
+<body class="rs-page">
+  <a class="rs-skip" href="#main">Skip to the calendar</a>
+
+  <header class="rs-header">
+    <div class="container rs-header__inner">
+      <a class="rs-header__logo" href="index.html"><img src="assets/img/logo.png" alt="Vita Pure IV home" width="180" height="46" /></a>
+      <div class="rs-header__actions">
+        <a class="rs-header__phone" href="tel:+18044101413">Call or text 804-410-1413</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="bk-intro">
+      <div class="container bk-intro__inner">
+        <h1>Book your <em class="accent">consultation</em></h1>
+        <p>Meet face to face with a Vita Pure medical provider. They’ll review your goals and the treatments you’re curious about, and build a plan with you.</p>
+        <ul class="bk-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 minutes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>7110 Forest Ave, Suite 100, Richmond</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container bk-cal" aria-label="Choose a date and time">
+      <!-- GoHighLevel calendar embed (standard GHL embed code) -->
+      <iframe src="https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt" scrolling="no" id="vp-consult-calendar" title="Choose a date and time for your consultation"></iframe>
+      <p class="bk-help">Prefer to book by phone? Call or text <a href="tel:+18044101413">804-410-1413</a>.</p>
+    </section>
+  </main>
+
+  <footer class="rs-footer">
+    <div class="container rs-footer__inner">
+      <p><strong>Vita Pure IV</strong> · 7110 Forest Ave, Suite 100, Richmond, VA 23226 · <a href="tel:+18044101413">804-410-1413</a></p>
+    </div>
+  </footer>
+
+  <!-- Lets the calendar grow to its full height (GoHighLevel's embed helper) -->
+  <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+</body>
+</html>

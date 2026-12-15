@@ -229,7 +229,7 @@ footer { padding: 2rem 0; color: var(--soft); font-size: 17px; }
   <p style="color:var(--soft)">Sent to everyone right after they submit the Treatment Finder, as a copy of their plan.</p>
   ${planEmail}
   <h3 style="margin-top:3rem">Follow-up emails, by group</h3>
-  <p style="color:var(--soft)">Email 1 is sent 2 days after they submit, email 2 at day 6 and email 3 at day 12. When someone books, your team adds the tag “tf-booked” to their contact, and the emails stop.</p>
+  <p style="color:var(--soft)">Email 1 is sent 2 days after they submit, email 2 at day 6 and email 3 at day 12. When someone books a consultation, the emails stop automatically.</p>
   ${nurture}
 </div></section>
 
@@ -238,7 +238,8 @@ footer { padding: 2rem 0; color: var(--soft); font-size: 17px; }
   <ol class="qs">
     <li><strong>Who should get the new-lead alert?</strong> Each Treatment Finder lead sends an email alert with the person’s details and picks. Which inbox or staff member should it go to?</li>
     <li><strong>One email series per person.</strong> Someone who picks 4 concerns gets only the emails for the first concern they picked. We set it up this way so nobody is overwhelmed. Tell us if you’d rather send every group’s emails, spaced a week apart.</li>
-    <li><strong>Stopping emails after booking.</strong> Bookings happen in Boulevard, which GoHighLevel can’t see. Your front desk adds the tag “tf-booked” to the contact in GoHighLevel when a Treatment Finder lead books. Does that work for your team?</li>
+    <li><strong>Consultations booked in GoHighLevel.</strong> Every “Book a consultation” button on the results page and in the emails now opens a GoHighLevel calendar (<a href="book.html">see the booking page</a>). Treatments are still booked in Boulevard as today. Please confirm: the consultation length (30 minutes), the hours and which providers take consultations, the confirmation and reminder messages, and the calendar’s name as patients see it.</li>
+    <li><strong>Stopping emails after booking.</strong> When someone books a consultation in the calendar, their follow-up emails stop automatically. If someone books by phone instead, your front desk adds the tag “tf-booked” to their contact so the emails stop too. Does that work for your team?</li>
     <li><strong>Which page is the main weight loss page?</strong> The old “Medical Weight Loss” page now redirects to the homepage, so the website links to the Semaglutide page instead. Is that right?</li>
     <li><strong>The four laser treatments.</strong> Are BBL HEROic, MOXI, HALO TRIBRID and ClearV all available to book now? And is the MOXI photo on the homepage approved?</li>
     <li><strong>Brand names.</strong> Do the treatment and product names (BOTOX®, Purepell, Morpheus8 and the laser names) match how Vita Pure is allowed to advertise them?</li>

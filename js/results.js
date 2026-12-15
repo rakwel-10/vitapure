@@ -79,7 +79,7 @@
       ", these are the Vita Pure treatments that fit best, from head to toe.</p>" +
       '<p class="rs-intro__note">Your provider will confirm the right plan for you at your consultation.</p>' +
       '<div class="rs-actions">' +
-      '<a class="btn btn--gold btn--lg" href="' + esc(V.BOOK_URL) + '">Book a consultation</a>' +
+      '<a class="btn btn--gold btn--lg" href="' + esc(V.BOOK_PAGE) + '">Book a consultation</a>' +
       '<button type="button" class="btn btn--outline btn--lg rs-print">' + ICON.print + "<span>Print a copy</span></button>" +
       '<a class="rs-restart" href="index.html#treatment-finder">Start over</a>' +
       "</div></div></section>" +
@@ -116,7 +116,7 @@
       '<section class="rs-cta"><div class="container rs-cta__inner">' +
       '<h2 class="rs-cta__title">Ready to talk it <em class="accent">through?</em></h2>' +
       '<p>Meet face to face with a Vita Pure medical provider. They’ll review your picks, answer your questions and build a plan around your goals.</p>' +
-      '<div class="rs-actions"><a class="btn btn--gold btn--lg" href="' + esc(V.BOOK_URL) + '">Book a consultation</a>' +
+      '<div class="rs-actions"><a class="btn btn--gold btn--lg" href="' + esc(V.BOOK_PAGE) + '">Book a consultation</a>' +
       '<a class="btn btn--outline-light btn--lg" href="tel:+18044101413">Call or text 804-410-1413</a></div>' +
       "</div></section>" +
       '<dialog class="rs-panel" aria-labelledby="rs-panel-title"></dialog>';
@@ -176,7 +176,7 @@
       (process ? '<h3 class="rs-panel__h">The process</h3><dl class="rs-process">' + process + "</dl>" : "") +
       (also.length ? '<h3 class="rs-panel__h">It also helps with</h3><ul class="rs-chips">' + also.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" : "") +
       '<div class="rs-actions rs-panel__actions">' +
-      '<a class="btn btn--gold btn--lg" href="' + esc(V.BOOK_URL) + '">Book now</a>' +
+      '<a class="btn btn--gold btn--lg" href="' + esc(V.BOOK_PAGE) + '">Book a consultation</a>' +
       '<a class="btn btn--outline btn--lg" href="' + esc(t.url) + '" target="_blank" rel="noopener">Full details<span class="visually-hidden"> about ' + esc(t.name) + " (opens in a new tab)</span></a>" +
       "</div></div>";
 

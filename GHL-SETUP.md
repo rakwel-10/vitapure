@@ -11,7 +11,7 @@ Inbound webhook (from wellnessrva.com)
 → Wait 2 days → Email: Follow-up 1   (emails/followup-1.html)
 → Wait 4 days → Email: Follow-up 2   (emails/followup-2.html)
 → Wait 6 days → Email: Follow-up 3   (emails/followup-3.html)
-Goal: tag "tf-booked" added → workflow ends (no more follow-ups)
+Goal: consultation booked in the calendar, or tag "tf-booked" added → workflow ends (no more follow-ups)
 ```
 
 ## Step 1: create the 6 fields and the tag (5 minutes, by hand)
@@ -76,7 +76,12 @@ If GHL marks a `{{ }}` value in the pasted code as an error, delete it and inser
 5. If the follow-up shows `<p style=...>` codes instead of formatted text, send me a screenshot. I'll switch the follow-ups to plain text.
 6. Delete the test contacts. Their names start with "Test Lead".
 
-Tell the front desk: when a Treatment Finder lead books, add the tag **tf-booked** to their contact.
+## Step 5: stop the emails when someone books (calendar)
+Consultations are booked in the GoHighLevel calendar (book.html on the site, and the Book buttons in the emails). Add a second goal so booking stops the follow-ups automatically:
+
+> In the workflow "WellnessRVA - Treatment Finder Leads", add a goal event: when the contact books an appointment in the calendar "Vita Pure's Personal Calendar" (appointment status booked or confirmed), end the workflow. Keep the existing goal for the tag "tf-booked". Do not change any other steps.
+
+Tell the front desk: if a Treatment Finder lead books **by phone**, add the tag **tf-booked** to their contact. Online bookings stop the emails on their own.
 
 ---
 

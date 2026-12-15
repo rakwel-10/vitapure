@@ -19,7 +19,13 @@
   "use strict";
 
   var SITE = "https://www.vitapureinfusions.com/";
-  var BOOK_URL = "https://dashboard.boulevard.io/booking/businesses/c3259690-ee7e-4350-a0e2-f9454b804e3e/widget#/locations";
+  /* [REVAMP:CHANGED] Consultations are booked in a GoHighLevel calendar (was Boulevard,
+     which still handles treatment bookings). The client approves this switch.
+     BOOK_URL:  the GHL booking page itself, used in emails (works from any domain).
+     BOOK_PAGE: book.html, the same calendar inside the Vita Pure site.
+     To change calendars, replace BOOK_URL here, in book.html, then run tools/build-emails.js. */
+  var BOOK_URL = "https://app.vitapureinfusions.com/widget/bookings/vita-pure-personal-calendar-pd1anodtt";
+  var BOOK_PAGE = "book.html";
 
   /* Body areas (region ids from CONSULTATION_DATA), in head-to-toe order */
   var HEAD_TO_TOE = ["face_upper", "eyes", "face_mid", "face_lower", "lips_chin", "neck", "chest",
@@ -276,6 +282,7 @@
   window.VP_RECOMMEND = {
     TREATMENTS: TREATMENTS,
     BOOK_URL: BOOK_URL,
+    BOOK_PAGE: BOOK_PAGE,
     STORAGE_KEY: "vitapure-treatment-finder",
     recommend: recommend,
     summary: summary,

@@ -122,3 +122,9 @@ For porting this mockup into the WordPress theme. Every section in `index.html` 
 - **Square-tile exception:** the Wellness / Face / Body tiles stay square and gapless, per the client's earlier request.
 - **Small markup additions:** button arrow icons, section labels, `<em class="accent">` words in headings, a rating chip in the hero, icons on the "Why choose" points, and a "Claim offer" pill in the announcement bar.
 - **Logo:** `logo.png` has a white background, so index2 blends it into the cream with `mix-blend-mode: multiply`. Ask the client for a transparent PNG or an SVG logo.
+
+## Consultation booking (GoHighLevel)
+- [ ] **book.html** [REVAMP:ADDED]: the GoHighLevel consultation calendar, embedded. Every "Book a consultation" button on the results page links here; the emails link to the calendar directly (`BOOK_URL` in js/tf-recommendations.js).
+- [ ] Treatments are still booked in Boulevard (homepage "Book Now" buttons unchanged). Client to approve the switch for consultations.
+- [ ] Before launch: rename the calendar in GHL (patients currently see "Vita Pure's Personal Calendar"), or swap in a dedicated consultation calendar: change the iframe src in book.html and `BOOK_URL`, then run `node tools/build-emails.js`.
+- [ ] GHL workflow goal: appointment booked in that calendar ends the follow-up emails (see GHL-SETUP.md step 5).
