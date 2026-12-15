@@ -70,7 +70,9 @@
     var name = (d.first_name || "").trim();
 
     var html =
-      '<section class="rs-intro"><div class="container rs-intro__inner">' +
+      // Wide screens: intro on the left (40%, stays in view), concern rows on the right (60%)
+      '<div class="rs-layout container">' +
+      '<section class="rs-intro"><div class="rs-intro__inner">' +
       '<p class="rs-intro__kicker">Your personal treatment plan</p>' +
       '<h1 class="rs-intro__title">' + (name ? 'Made for <em class="accent">' + esc(name) + "</em>" : 'Made <em class="accent">for you</em>') + "</h1>" +
       '<p class="rs-intro__lead">Based on what you’d like to improve on your ' + list(areas.map(function (a) { return "<strong>" + esc(a) + "</strong>"; })) +
@@ -81,7 +83,7 @@
       '<button type="button" class="btn btn--outline btn--lg rs-print">' + ICON.print + "<span>Print a copy</span></button>" +
       '<a class="rs-restart" href="index.html#treatment-finder">Start over</a>' +
       "</div></div></section>" +
-      '<div class="rs-rows container">';
+      '<div class="rs-rows">';
 
     rows.forEach(function (row, i) {
       var n = row.treatments.length;
@@ -110,7 +112,7 @@
       html += "</ul></section>";
     });
 
-    html += "</div>" +
+    html += "</div></div>" + // closes .rs-rows and .rs-layout
       '<section class="rs-cta"><div class="container rs-cta__inner">' +
       '<h2 class="rs-cta__title">Ready to talk it <em class="accent">through?</em></h2>' +
       '<p>Meet face to face with a Vita Pure medical provider. They’ll review your picks, answer your questions and build a plan around your goals.</p>' +
