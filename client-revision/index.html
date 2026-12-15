@@ -33,7 +33,7 @@
     .cr-bar span { display: block; height: 100%; width: 0; background: var(--gold); transition: width .3s ease; }
 
     .cr-wrap { max-width: 1240px; margin: 0 auto; padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem) 4rem; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
-    @media (max-width: 900px) { .cr-wrap { grid-template-columns: minmax(0, 1fr); } .cr-nav { display: none; } }
+    @media (max-width: 900px) { .cr-wrap { grid-template-columns: minmax(0, 1fr); } .cr-nav { position: static; order: 2; } }
 
     .cr-nav { position: sticky; top: 1.5rem; background: #fff; border: 1px solid var(--line); padding: 1rem 0; }
     .cr-nav h2 { font-size: 17px; font-weight: 500; color: var(--soft); padding: 0 1.25rem .5rem; }

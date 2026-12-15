@@ -190,7 +190,8 @@
     var rest = s.items.filter(function (x) { return !isAnswered(x.id); }).length;
     html += '<div class="cr-foot"><div>' +
       '<button class="btn btn--link" type="button" data-go="' + (state.pos - 1) + '">Back</button>' +
-      '<button class="btn btn--link" type="button" data-act="skip">Skip for now</button></div>' +
+      '<button class="btn btn--link" type="button" data-act="skip">Skip for now</button>' +
+      '<button class="btn btn--link" type="button" data-go="' + SUMMARY + '">See all my answers</button></div>' +
       (rest > 1 ? '<button class="btn btn--link" type="button" data-act="approve-rest">Approve the ' + rest + " unanswered questions in this section</button>" : "") +
       "</div>";
     return html;
